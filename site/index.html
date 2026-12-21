@@ -1,0 +1,152 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Spoils of Gore</title>
+<meta name="description" content="Dig 111 million gems out of a crater, fire them across a river, and have better limbs sewn on. A free, open source digging game with a lot of cartoon gore.">
+<meta property="og:title" content="Spoils of Gore">
+<meta property="og:description" content="Dig 111 million gems out of a crater, fire them across a river, and have better limbs sewn on. Free, open source, plays in your browser.">
+<meta property="og:image" content="https://nearbycoder.github.io/spoils-of-gore/media/share.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#100e13">
+<link rel="icon" href="icon.png">
+<link rel="preload" href="fonts/stencil.woff2" as="font" type="font/woff2" crossorigin>
+<style>
+@font-face{font-family:Stencil;src:url(fonts/stencil.woff2);font-display:swap}
+@font-face{font-family:Barlow;font-weight:500;src:url(fonts/barlow-500.woff2);font-display:swap}
+@font-face{font-family:Barlow;font-weight:600;src:url(fonts/barlow-600.woff2);font-display:swap}
+@font-face{font-family:Typewriter;src:url(fonts/typewriter.woff2);font-display:swap}
+:root{color-scheme:dark;--ink:#100e13;--paper:#efe2c2;--blood:#c9302c;--gold:#eda01f;--green:#0f7a35;--aqua:#46b99d}
+*{box-sizing:border-box;min-width:0;margin:0}
+html{scroll-behavior:smooth;scroll-padding-top:16px}
+body{background:var(--ink);color:var(--paper);font:500 18px/1.5 Barlow,"Arial Narrow",sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:Stencil,Impact,sans-serif;font-weight:400;line-height:1;text-wrap:balance}
+h2{font-size:clamp(34px,5vw,60px)}h3{font-size:24px}
+a{color:inherit}img,video{display:block;max-width:100%}
+.band{padding:clamp(56px,8vw,112px) max(5vw,20px)}.in{max-width:1200px;margin:auto}.lead{max-width:34em;margin-top:16px}
+.btn{display:inline-flex;align-items:center;min-height:56px;padding:8px 28px;background:var(--blood);color:#fff8e6;font:400 24px Stencil,Impact,sans-serif;text-decoration:none}
+.btn:hover{background:#e03a35}.btn.alt{background:var(--paper);color:var(--ink)}.btn.alt:hover{background:#fff6dc}
+:focus-visible{outline:3px solid #fff;outline-offset:3px}
+
+.hero{position:relative;height:min(100svh,900px);min-height:560px;overflow:hidden;display:flex;flex-direction:column;justify-content:space-between}
+.hero video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:60% 60%}
+.hero>:not(video){position:relative}
+nav{display:flex;justify-content:flex-end;gap:4px;padding:16px max(5vw,20px)}
+nav a{background:var(--ink);padding:10px 14px;text-decoration:none;font-weight:600;min-height:44px}nav a:hover{background:var(--blood)}
+.sign{align-self:flex-start;background:var(--ink);padding:clamp(22px,3vw,40px) clamp(20px,5vw,80px) clamp(22px,3vw,36px) max(5vw,20px);max-width:min(100%,720px)}
+.sign h1{font-size:clamp(52px,9vw,112px);line-height:.98}
+.sign p{margin:16px 0 22px;max-width:27em;font-size:clamp(18px,1.6vw,21px)}
+.go{display:flex;flex-wrap:wrap;gap:12px}
+
+.do{background:var(--gold);color:var(--ink)}
+.steps{display:grid;grid-template-columns:repeat(4,1fr);gap:clamp(20px,3vw,44px);margin-top:44px;padding:0;list-style:none}
+.steps li{border-top:5px solid var(--ink);padding-top:14px}.steps p{margin-top:8px}
+.tools{display:grid;grid-template-columns:repeat(9,1fr);background:var(--ink)}
+.tools figure{position:relative;padding:10px 6px 22px;text-align:center}.tools img{margin:auto;width:min(100%,150px)}
+.tools b{display:block;font:400 17px/1.1 Stencil,Impact,sans-serif}.tools span{display:block;margin:6px auto 0;font-size:15px;line-height:1.3;color:#c8bca0;max-width:13em}
+
+.area{position:relative;overflow:hidden;color:#fff8e6}
+.area .in{display:grid;grid-template-columns:5fr 7fr;gap:clamp(24px,5vw,72px);align-items:center}
+.area:nth-of-type(even) .in{grid-template-columns:7fr 5fr}.area:nth-of-type(even) .film{order:-1}
+.num{font:400 clamp(38px,5.4vw,76px)/1 Stencil,Impact,sans-serif;font-variant-numeric:tabular-nums}.area h2{font-size:clamp(26px,2.6vw,36px);margin-top:6px}
+.film{border:5px solid var(--ink);background:var(--ink);aspect-ratio:16/9;width:100%}
+.mint{background:#14213f}.dock{background:#8a5c0c}.land{background:#5c1220}
+
+.swap{background:var(--paper);color:var(--ink)}
+.stage{position:relative;margin-top:32px}.stage video{width:100%;border:5px solid var(--ink);aspect-ratio:16/9;background:var(--ink)}
+.stage video+video{position:absolute;inset:0;height:100%;opacity:0}.stage.party video+video{opacity:1}
+.pick{display:flex;margin-top:28px;width:max-content;border:3px solid var(--ink)}
+.pick button{font:400 22px Stencil,Impact,sans-serif;min-height:52px;padding:6px 26px;border:0;background:none;color:var(--ink);cursor:pointer}.pick button[aria-pressed=true]{background:var(--blood);color:#fff8e6}
+
+.who{background:var(--blood);color:#fff8e6}.cast{display:grid;grid-template-columns:repeat(3,1fr);gap:clamp(20px,3vw,48px);margin-top:36px}
+.cast img{width:176px;margin:0 0 12px}.cast blockquote{font:400 18px/1.45 Typewriter,"Courier New",monospace;background:var(--paper);color:var(--ink);padding:18px 20px;margin-top:14px}
+.get ul{list-style:none;padding:0;margin-top:32px}.get li{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:4px 20px;align-items:center;border-top:3px solid #423a3a;padding:16px 0}
+.get li p{color:#c8bca0;font-size:16px}.get li .btn{grid-row:span 2;font-size:19px;min-height:48px;padding:6px 20px}
+footer{padding:36px max(5vw,20px) 56px;border-top:3px solid #423a3a;color:#c8bca0;font-size:16px}footer p+p{margin-top:10px}
+@media(max-width:1000px){.tools{grid-template-columns:repeat(3,1fr)}}
+@media(max-width:820px){.steps{grid-template-columns:1fr 1fr}.area .in,.area:nth-of-type(even) .in{grid-template-columns:1fr}.area:nth-of-type(even) .film{order:0}.cast{grid-template-columns:1fr}}
+@media(max-width:480px){body{font-size:17px}nav a{padding:10px}.steps{grid-template-columns:1fr}.tools b{font-size:15px}.tools span{font-size:14px}.get li{grid-template-columns:1fr}.get li .btn{grid-row:auto;justify-self:start}.btn{font-size:21px;padding:8px 20px}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+<header class="hero">
+  <video data-loop poster="media/dig.jpg" src="media/dig.mp4" muted loop playsinline preload="metadata" aria-label="Sucking citrines off a hill of gems with a ventilator"></video>
+  <nav aria-label="Main"><a href="#areas">The piles</a><a href="#gore">The gore</a><a href="#get">Downloads</a><a href="https://github.com/nearbycoder/spoils-of-gore">Source</a></nav>
+  <div class="sign">
+    <h1>Spoils of Gore</h1>
+    <p>The war is over and the crater is full of gems. You are Private Parts, sewn together from whoever was nearest. Start digging.</p>
+    <div class="go"><a class="btn" href="play/">Play in your browser</a><a class="btn alt" href="#get">Download</a></div>
+  </div>
+</header>
+<main>
+<section class="band do"><div class="in">
+  <h2>Dig, fire, get paid, get sewn</h2>
+  <p class="lead">Every gem you see is really there, and all of them have to go. A run takes about an hour and a half, and there is usually something new to buy or have sewn on within twenty seconds.</p>
+  <ol class="steps">
+    <li><h3>Dig</h3><p>With your hands, to begin with. They came with you, mostly.</p></li>
+    <li><h3>Fire</h3><p>Load the field gun and shell the Widows’ Fund across the river. They pay by the gem.</p></li>
+    <li><h3>Buy</h3><p>9 tools, 25 bags, and crows, balloons, dredgers and wind-up aeroplanes to dig while you do.</p></li>
+    <li><h3>Get sewn</h3><p>214 grafts across 19 organs. New elbows, a second stomach, somebody else’s lungs.</p></li>
+  </ol>
+</div></section>
+<section class="tools" aria-label="The nine tools">
+  <figure><img src="img/hands.png" alt="" width="192" height="192" loading="lazy"><b>Bare Hands</b><span>They came with you. Mostly.</span></figure>
+  <figure><img src="img/helmet.png" alt="" width="192" height="192" loading="lazy"><b>Spare Helmet</b><span>One careful owner. One careless Tuesday.</span></figure>
+  <figure><img src="img/sack.png" alt="" width="192" height="192" loading="lazy"><b>Body Bag</b><span>Unused, technically.</span></figure>
+  <figure><img src="img/vent.png" alt="" width="192" height="192" loading="lazy"><b>Ventilator</b><span>Kept a bunker breathing. The bunker has stopped.</span></figure>
+  <figure><img src="img/turbine.png" alt="" width="192" height="192" loading="lazy"><b>Twin Turbine</b><span>Off a bomber. Tie your hair up.</span></figure>
+  <figure><img src="img/net.png" alt="" width="192" height="192" loading="lazy"><b>Camo Net</b><span>We’d have sold it sooner if we’d seen it.</span></figure>
+  <figure><img src="img/mortar.png" alt="" width="192" height="192" loading="lazy"><b>Net Mortar</b><span>A net with opinions about distance.</span></figure>
+  <figure><img src="img/pipe.png" alt="" width="192" height="192" loading="lazy"><b>The Pipeline</b><span>Gems go straight across the river.</span></figure>
+  <figure><img src="img/flare.png" alt="" width="192" height="192" loading="lazy"><b>Flare Pistol</b><span>Point at a thing. The Gnats will go and ruin it.</span></figure>
+</section>
+<div id="areas">
+<section class="band area mint"><div class="in"><div><p class="num">1,000,000</p><h2>The Mint</h2><p class="lead">Where the money was, before the shelling. When your pockets are full, tread on a landmine. It throws you straight back to the gun, more or less in one piece.</p></div><video class="film" data-loop poster="media/fly.jpg" src="media/fly.mp4" muted loop playsinline preload="none" aria-label="Flying back to the gun off a landmine, then firing"></video></div></section>
+<section class="band area dock"><div class="in"><div><p class="num">10,000,000</p><h2>The Dry Dock</h2><p class="lead">Peridots to the horizon. Fire nets out of a mortar while the cranes and dredgers get on with it.</p></div><video class="film" data-loop poster="media/dock.jpg" src="media/dock.mp4" muted loop playsinline preload="none" aria-label="Firing a net mortar across a green hill of gems"></video></div></section>
+<section class="band area land"><div class="in"><div><p class="num">100,000,000</p><h2>No Man’s Land</h2><p class="lead">Both armies came for this one. Point a flare at the far side and let a squadron of wind-up aeroplanes strip it bare.</p></div><video class="film" data-loop poster="media/land.jpg" src="media/land.mp4" muted loop playsinline preload="none" aria-label="Directing a swarm of toy planes with a flare"></video></div></section>
+</div>
+<section class="band swap" id="gore"><div class="in">
+  <h2>There is quite a lot of blood</h2>
+  <p class="lead">The dead have letters in their pockets, and opening one up is messy. If that isn’t for you, one switch in Settings turns every drop into confetti. Try it here.</p>
+  <div class="pick" role="group" aria-label="Gore or confetti"><button id="g" aria-pressed="true">Gore</button><button id="c" aria-pressed="false">Confetti</button></div>
+  <div class="stage" id="stage"><video data-loop poster="media/gore.jpg" src="media/gore.mp4" muted loop playsinline preload="none" aria-label="A stiff bursts and paints the gems red"></video><video data-loop poster="media/confetti.jpg" src="media/confetti.mp4" muted loop playsinline preload="none" aria-label="The same stiff bursts into confetti"></video></div>
+</div></section>
+<section class="band who"><div class="in">
+  <h2>You won’t be lonely</h2>
+  <div class="cast">
+    <div><img src="img/face_colonel.png" alt="" width="192" height="192" loading="lazy"><h3>Colonel Pike</h3><p>Your commanding officer, from the neck up.</p><blockquote>The war ended on Tuesday, at lunchtime. We ran out of people.</blockquote></div>
+    <div><img src="img/face_dray.png" alt="" width="192" height="192" loading="lazy"><h3>Dray</h3><p>Sells surplus out of a van. All of it recent.</p><blockquote>One previous owner, no returns, mind the arm, it’s mine, I’m looking for it.</blockquote></div>
+    <div><img src="img/face_juno.png" alt="" width="192" height="192" loading="lazy"><h3>Juno</h3><p>The surgeon. Works fast, asks nobody.</p><blockquote>Bring me stitches and I’ll sew better bits on you. There’s no shortage of bits.</blockquote></div>
+  </div>
+</div></section>
+<section class="band get" id="get"><div class="in">
+  <h2>Enlist</h2>
+  <p class="lead">Free, with no ads, accounts or purchases. Keyboard and mouse, controller and touch all work.</p>
+  <ul>
+    <li><h3>Browser</h3><a class="btn" href="play/">Play now</a><p>About 26 MB to load. Saves in your browser. Best on a computer, fine on a recent phone turned sideways.</p></li>
+    <li><h3>Windows</h3><a class="btn alt" href="https://github.com/nearbycoder/spoils-of-gore/releases/latest/download/SpoilsOfGore-windows.zip">Download</a><p>Windows 10 or later, 64-bit. Unzip and run SpoilsOfGore.exe.</p></li>
+    <li><h3>Mac</h3><a class="btn alt" href="https://github.com/nearbycoder/spoils-of-gore/releases/latest/download/SpoilsOfGore-mac.zip">Download</a><p>Apple silicon and Intel. The app isn’t notarised, so the first time, allow it in System Settings, Privacy & Security.</p></li>
+    <li><h3>Linux</h3><a class="btn alt" href="https://github.com/nearbycoder/spoils-of-gore/releases/latest/download/SpoilsOfGore-linux.tar.gz">Download</a><p>64-bit, with Vulkan. Unpack and run SpoilsOfGore.x86_64.</p></li>
+    <li><h3>Android</h3><a class="btn alt" href="https://github.com/nearbycoder/spoils-of-gore/releases/latest/download/SpoilsOfGore-android.apk">Download</a><p>Android 8 or later. You’ll be asked to allow installs from your browser.</p></li>
+    <li><h3>iPhone and iPad</h3><a class="btn alt" href="https://github.com/nearbycoder/spoils-of-gore/releases/latest/download/SpoilsOfGore-ios-xcode.zip">Xcode project</a><p>Not on the App Store. This is an Xcode project: open it, choose your own team and run it on your device.</p></li>
+  </ul>
+</div></section>
+</main>
+<footer><div class="in">
+  <p>Not for children. Expect cartoon gore, dark jokes and a talking severed head.</p>
+  <p>Open source under the MIT licence: <a href="https://github.com/nearbycoder/spoils-of-gore">code, models and sound on GitHub</a>. Built with Unity, with every model made in <a href="https://angelo.studio">Angelo</a>.</p>
+</div></footer>
+<script>
+{
+  const calm = matchMedia('(prefers-reduced-motion: reduce)').matches, go = v => v.play().catch(() => {});
+  const seen = new IntersectionObserver(es => es.forEach(e => e.isIntersecting ? go(e.target) : e.target.pause()), { rootMargin: '120px' });
+  document.querySelectorAll('[data-loop]').forEach(v => { if (calm) v.controls = !v.closest('.hero,.stage'); else seen.observe(v); });
+  const stage = document.getElementById('stage'), [a, b] = stage.querySelectorAll('video'), g = document.getElementById('g'), c = document.getElementById('c');
+  const pick = party => { const from = party ? a : b, to = party ? b : a; stage.classList.toggle('party', party); g.setAttribute('aria-pressed', !party); c.setAttribute('aria-pressed', party); if (to.readyState) to.currentTime = from.currentTime; if (calm) return; go(to); };
+  g.onclick = () => pick(false); c.onclick = () => pick(true);
+}
+</script>
+</body>
+</html>

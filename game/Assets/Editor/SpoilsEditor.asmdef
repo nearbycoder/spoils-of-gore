@@ -1,0 +1,1 @@
+{ "name": "SpoilsEditor", "rootNamespace": "Spoils", "references": ["SpoilsCore", "SpoilsGame", "Unity.RenderPipelines.Core.Runtime", "Unity.RenderPipelines.Universal.Runtime", "Unity.InputSystem"], "includePlatforms": ["Editor"] }

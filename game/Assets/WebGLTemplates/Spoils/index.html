@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, user-scalable=no">
+<title>{{{ PRODUCT_NAME }}}</title>
+<meta name="theme-color" content="#0e0b10">
+<meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes">
+<link rel="icon" href="TemplateData/icon.png">
+<style>
+html,body{margin:0;height:100%;background:#0e0b10;color:#efe2c2;overflow:hidden;font:600 18px/1.4 "Barlow Condensed","Arial Narrow",system-ui,sans-serif;-webkit-user-select:none;user-select:none;-webkit-touch-callout:none}
+#game{position:fixed;inset:0;width:100%;height:100%;display:block;outline:0;touch-action:none}
+#load{position:fixed;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:18px;background:#0e0b10;padding:24px;text-align:center}
+#load img{width:min(200px,38vh);border:5px solid #efe2c2}
+#bar{width:min(420px,80vw);height:22px;background:#342e2e;border:4px solid #efe2c2}
+#bar i{display:block;height:100%;width:0;background:#c9302c}
+#say{min-height:1.4em}
+#turn{display:none;position:fixed;left:0;right:0;bottom:12px;text-align:center;pointer-events:none}
+@media (orientation:portrait) and (max-width:700px){#turn{display:block}}
+</style>
+</head>
+<body>
+<canvas id="game" tabindex="1"></canvas>
+<div id="load"><img src="TemplateData/icon.png" alt="Colonel Pike, or the top of him"><div id="bar"><i></i></div><div id="say">Digging the Colonel out</div></div>
+<div id="turn">Better sideways.</div>
+<script>
+const $=q=>document.querySelector(q), say=t=>$('#say').textContent=t, canvas=$('#game');
+const lines=['Digging the Colonel out','Counting fingers','Losing count of fingers','Oiling the field gun','Forging the paperwork','Rinsing the gems'];
+let n=0; const talk=setInterval(()=>say(lines[++n%lines.length]),2600);
+const touch=matchMedia('(pointer:coarse)').matches;
+const config={
+  dataUrl:'Build/{{{ DATA_FILENAME }}}', frameworkUrl:'Build/{{{ FRAMEWORK_FILENAME }}}', codeUrl:'Build/{{{ CODE_FILENAME }}}',
+#if SYMBOLS_FILENAME
+  symbolsUrl:'Build/{{{ SYMBOLS_FILENAME }}}',
+#endif
+  streamingAssetsUrl:'StreamingAssets', companyName:{{{ JSON.stringify(COMPANY_NAME) }}}, productName:{{{ JSON.stringify(PRODUCT_NAME) }}}, productVersion:{{{ JSON.stringify(PRODUCT_VERSION) }}},
+  autoSyncPersistentDataPath:true, matchWebGLToCanvasSize:true, devicePixelRatio:Math.min(window.devicePixelRatio||1, touch?1.5:2),
+  showBanner:(m,t)=>{ if(t==='error'){ clearInterval(talk); say(m); $('#load').style.display='flex'; } }
+};
+// Unity 6.7 suspends WebAssembly where the browser can (Chrome), but not from inside a touch event, where it throws instead.
+// Hiding the feature gives every browser the path Safari and Firefox already use.
+try{ delete WebAssembly.promising; delete WebAssembly.Suspending; }catch(e){}
+// Browsers may refuse to hand over the mouse (just after Esc, or on phones, which have none). Unity treats that as fatal; it isn't.
+{ const ask=canvas.requestPointerLock; canvas.requestPointerLock=function(o){ try{ const r=ask&&ask.call(this,o); return r&&r.catch?r.catch(()=>{}):r; }catch(e){} }; }
+canvas.addEventListener('contextmenu',e=>e.preventDefault());
+addEventListener('keydown',e=>{ if(e.code==='Tab'||e.code==='Space') e.preventDefault(); });
+if(!document.createElement('canvas').getContext('webgl2')){ clearInterval(talk); say('This browser has no WebGL 2, so the gems would have to be imagined.'); }
+else{
+  const s=document.createElement('script'); s.src='Build/{{{ LOADER_FILENAME }}}';
+  s.onload=()=>createUnityInstance(canvas,config,p=>$('#bar i').style.width=100*p+'%').then(u=>{ clearInterval(talk); $('#load').style.display='none'; canvas.focus(); window.spoils=u; }).catch(e=>{ clearInterval(talk); say(String(e)); });
+  s.onerror=()=>{ clearInterval(talk); say('The game did not arrive. Reload to send for it again.'); };
+  document.body.appendChild(s);
+}
+</script>
+</body>
+</html>
