@@ -8,7 +8,7 @@ namespace Spoils
         static void Go(BuildTarget t, string path, BuildOptions o = BuildOptions.None)
         {
             // Stores and installers compare these, so they always follow Game.Version: 1.2.3 is build 10203.
-            var v = Version.Parse(Game.Version); PlayerSettings.bundleVersion = Game.Version; PlayerSettings.Android.bundleVersionCode = v.Major * 10000 + v.Minor * 100 + v.Build; PlayerSettings.iOS.buildNumber = PlayerSettings.Android.bundleVersionCode.ToString();
+            var v = Version.Parse(Game.Version); PlayerSettings.bundleVersion = Game.Version; PlayerSettings.Android.bundleVersionCode = v.Major * 10000 + v.Minor * 100 + v.Build; PlayerSettings.macOS.buildNumber = PlayerSettings.iOS.buildNumber = PlayerSettings.Android.bundleVersionCode.ToString();
             Directory.CreateDirectory(Path.GetDirectoryName(Path.Combine(Out, path))); var r = BuildPipeline.BuildPlayer(new BuildPlayerOptions { scenes = new[] { "Assets/Scenes/Spoils.unity" }, target = t, targetGroup = BuildPipeline.GetBuildTargetGroup(t), locationPathName = Path.Combine(Out, path), options = o });
             Debug.Log($"BUILD {t} {r.summary.result} {r.summary.totalSize / 1048576f:0.0} MB in {r.summary.totalTime.TotalSeconds:0}s, {r.summary.totalErrors} errors"); if (r.summary.result != BuildResult.Succeeded) { if (Application.isBatchMode) EditorApplication.Exit(1); else throw new Exception("build failed"); }
         }
