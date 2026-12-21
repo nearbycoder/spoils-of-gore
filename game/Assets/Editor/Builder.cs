@@ -7,6 +7,8 @@ namespace Spoils
         static string Out => Path.GetFullPath(Path.Combine(Application.dataPath, "../../builds"));
         static void Go(BuildTarget t, string path, BuildOptions o = BuildOptions.None)
         {
+            // Stores and installers compare these, so they always follow Game.Version: 1.2.3 is build 10203.
+            var v = Version.Parse(Game.Version); PlayerSettings.bundleVersion = Game.Version; PlayerSettings.Android.bundleVersionCode = v.Major * 10000 + v.Minor * 100 + v.Build; PlayerSettings.iOS.buildNumber = PlayerSettings.Android.bundleVersionCode.ToString();
             Directory.CreateDirectory(Path.GetDirectoryName(Path.Combine(Out, path))); var r = BuildPipeline.BuildPlayer(new BuildPlayerOptions { scenes = new[] { "Assets/Scenes/Spoils.unity" }, target = t, targetGroup = BuildPipeline.GetBuildTargetGroup(t), locationPathName = Path.Combine(Out, path), options = o });
             Debug.Log($"BUILD {t} {r.summary.result} {r.summary.totalSize / 1048576f:0.0} MB in {r.summary.totalTime.TotalSeconds:0}s, {r.summary.totalErrors} errors"); if (r.summary.result != BuildResult.Succeeded) { if (Application.isBatchMode) EditorApplication.Exit(1); else throw new Exception("build failed"); }
         }
@@ -22,7 +24,7 @@ namespace Spoils
         }
         public static void Android()
         {
-            PlayerSettings.SetScriptingBackend(NamedBuildTarget.Android, ScriptingImplementation.IL2CPP); PlayerSettings.Android.targetArchitectures = AndroidArchitecture.ARM64 | AndroidArchitecture.ARMv7; EditorUserBuildSettings.buildAppBundle = false; PlayerSettings.Android.bundleVersionCode = 1;
+            PlayerSettings.SetScriptingBackend(NamedBuildTarget.Android, ScriptingImplementation.IL2CPP); PlayerSettings.Android.targetArchitectures = AndroidArchitecture.ARM64 | AndroidArchitecture.ARMv7; EditorUserBuildSettings.buildAppBundle = false;
             string ks = Environment.GetEnvironmentVariable("SPOILS_KEYSTORE"); if (!string.IsNullOrEmpty(ks)) { PlayerSettings.Android.useCustomKeystore = true; PlayerSettings.Android.keystoreName = ks; PlayerSettings.Android.keystorePass = PlayerSettings.Android.keyaliasPass = Environment.GetEnvironmentVariable("SPOILS_KEYSTORE_PASS"); PlayerSettings.Android.keyaliasName = "spoils"; }
             try { Go(BuildTarget.Android, "android/SpoilsOfGore.apk"); } finally { PlayerSettings.Android.useCustomKeystore = false; PlayerSettings.Android.keystoreName = PlayerSettings.Android.keyaliasName = ""; AssetDatabase.SaveAssets(); }
         }

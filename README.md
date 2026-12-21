@@ -1,14 +1,14 @@
-<img src="assets/icon.png" width="128" alt="Colonel Pike, or the top of him, on a heap of gold">
+<img src="assets/icon.png" width="128" alt="Colonel Pike, or the top of him, on a heap of shells">
 
 # Spoils of Gore
 
-The war is over. You are Private Parts, sewn together from whoever was nearest. There are 111,000,000 gems in the crater and they belong to the widows across the river, so: dig, load the field gun, fire, buy a bigger tool, have somebody else's elbows put on, dig faster.
+On Tuesday, at lunchtime, 111,000,000 shells came down and hardly any went off. It was the weight that ended the war. You are Private Parts, sewn together from whoever was nearest, and the widows across the river want their brass back. So: dig, load the field gun, fire, buy a bigger tool, have somebody else's elbows put on, dig faster.
 
 **[Play it in your browser](https://nearbycoder.github.io/spoils-of-gore/)** or [download it](https://github.com/nearbycoder/spoils-of-gore/releases/latest) for Windows, Mac, Linux or Android.
 
-![Digging citrines out of the Mint](site/media/dig.jpg)
+![Digging shells out of the Mint](site/media/dig.jpg)
 
-- Three crater-sized piles: a million gems, then ten million, then a hundred million. You can see every one, and you can empty all three.
+- Three crater-sized piles: a million shells, then ten million, then a hundred million, in fourteen calibres. You can see every one, and you can empty all three.
 - 360 upgrades in a run of about an hour and a half. In simulated runs something new turned up every 12 to 20 seconds at the median.
 - 9 tools, 25 bags, 48 things out of dead men's pockets, and 214 grafts across 19 organs.
 - Crows, balloons, dredgers, shafts and wind-up aeroplanes that work while you do.
@@ -45,8 +45,8 @@ Nothing here was downloaded except the typefaces. Models, sounds and interface a
 
 - **`art/`** builds every model in [Angelo](https://angelo.studio) from Python. `art/build.sh` exports the lot in a few seconds, and `tools/unity.sh Icons.Run` photographs them for the shop.
 - **`audio/synth.py`** synthesises all the music and sound with numpy.
-- **`game/Assets/Scripts/Core`** is the rules: plain C# with no Unity in it. The pile is a height field with a gem count per cell, so 100 million gems stay exact to the last one.
-- **`game/Assets/Scripts/Game`** is everything you see and touch. Gems are drawn individually near you, on the GPU, and as a skin further out.
+- **`game/Assets/Scripts/Core`** is the rules: plain C# with no Unity in it. The pile is a height field with a shell count per cell, so 100 million shells stay exact to the last one.
+- **`game/Assets/Scripts/Game`** is everything you see and touch. Shells are drawn individually near you, on the GPU, and as a skin further out.
 - **`game/Assets/Shaders`** holds the ink outlines and the flat, banded light.
 - **`tools/sim`** plays the whole game in a few seconds and reports how long you wait between upgrades. Run it after changing any number: `tools/sim/run.sh -v`.
 - **`tools/qa.sh`** drives a test build from a script and takes screenshots.

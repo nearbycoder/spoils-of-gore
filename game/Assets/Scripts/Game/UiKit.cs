@@ -27,7 +27,7 @@ namespace Spoils
         void Draw(MeshGenerationContext c)
         {
             if (S == null || S.BagCount <= 0) return; var p = c.painter2D; float w = contentRect.width * Shown, h = contentRect.height, x = 0; double tot = S.BagCount;
-            for (int k = 0; k < Defs.KindCount; k++) { if (S.Bag[k] <= 0) continue; float q = (float)(S.Bag[k] / tot) * w; var col = k == 12 ? Ui.Hex(0x4A4560) : Ui.Hex(Defs.Gems[k].Rgb); p.fillColor = col; p.BeginPath(); p.MoveTo(new Vector2(x, 0)); p.LineTo(new Vector2(x + q, 0)); p.LineTo(new Vector2(x + q, h)); p.LineTo(new Vector2(x, h)); p.ClosePath(); p.Fill(); p.fillColor = Color.Lerp(col, Color.white, .35f); p.BeginPath(); p.MoveTo(new Vector2(x, 0)); p.LineTo(new Vector2(x + q, 0)); p.LineTo(new Vector2(x + q, h * .28f)); p.LineTo(new Vector2(x, h * .28f)); p.ClosePath(); p.Fill(); x += q; }
+            for (int k = 0; k < Defs.KindCount; k++) { if (S.Bag[k] <= 0) continue; float q = (float)(S.Bag[k] / tot) * w; var col = k == 12 ? Ui.Hex(0x4A4560) : Ui.Hex(Defs.Shells[k].Rgb); p.fillColor = col; p.BeginPath(); p.MoveTo(new Vector2(x, 0)); p.LineTo(new Vector2(x + q, 0)); p.LineTo(new Vector2(x + q, h)); p.LineTo(new Vector2(x, h)); p.ClosePath(); p.Fill(); p.fillColor = Color.Lerp(col, Color.white, .35f); p.BeginPath(); p.MoveTo(new Vector2(x, 0)); p.LineTo(new Vector2(x + q, 0)); p.LineTo(new Vector2(x + q, h * .28f)); p.LineTo(new Vector2(x, h * .28f)); p.ClosePath(); p.Fill(); x += q; }
         }
     }
 

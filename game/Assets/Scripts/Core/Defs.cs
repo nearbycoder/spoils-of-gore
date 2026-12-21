@@ -25,7 +25,7 @@ namespace Spoils.Core
         // act 3
         GnatRate, GnatRadius, GnatSpeed,
         ShaftRate, ShaftWidth,
-        // per-kind prices, one per gem kind, must stay last and in kind order
+        // per-kind prices, one per shell kind, must stay last and in kind order
         Price0, Price1, Price2, Price3, Price4, Price5, Price6, Price7, Price8, Price9, Price10, Price11, Price12, Price13,
         Count
     }
@@ -38,10 +38,10 @@ namespace Spoils.Core
         public StatDef(double b, string label, Fmt f) { Base = b; Label = label; Fmt = f; }
     }
 
-    public sealed class GemDef
+    public sealed class ShellDef
     {
-        public readonly string Name; public readonly double Price; public readonly uint Rgb; public readonly int Act;
-        public GemDef(string n, double p, uint rgb, int act) { Name = n; Price = p; Rgb = rgb; Act = act; }
+        public readonly string Name; public readonly double Price; public readonly uint Rgb, Case, Nose; public readonly int Act;
+        public ShellDef(string n, double p, uint rgb, uint body, uint nose, int act) { Name = n; Price = p; Rgb = rgb; Case = body; Nose = nose; Act = act; }
     }
 
     public enum ToolMode { Grab, Stuff, Cone, Throw, Pipe, Point }
@@ -84,27 +84,28 @@ namespace Spoils.Core
     {
         public const int KindCount = 14;
 
-        public static readonly GemDef[] Gems =
+        /// <summary>Name, what the widows pay, then three colours: the one it goes by, its case and its nose.</summary>
+        public static readonly ShellDef[] Shells =
         {
-            new GemDef("Citrine",       8, 0xF7A400, 0),
-            new GemDef("Garnet",       17, 0xC4122F, 0),
-            new GemDef("Peridot",      34, 0x9CCB1E, 0),
-            new GemDef("Amethyst",     62, 0x9A3FE0, 0),
-            new GemDef("Sapphire",    115, 0x1D55F2, 0),
-            new GemDef("Emerald",     230, 0x0FA35A, 1),
-            new GemDef("Topaz",       430, 0x2FC4F5, 1),
-            new GemDef("Tourmaline",  800, 0xFF2D86, 1),
-            new GemDef("Spinel",     1450, 0xFF5B1C, 1),
-            new GemDef("Opal",       2700, 0xDDF3E8, 1),
-            new GemDef("Aquamarine", 5200, 0x46DDE4, 2),
-            new GemDef("Ruby",       9800, 0xE4002B, 2),
-            new GemDef("Black Diamond", 18000, 0x1C1B26, 2),
-            new GemDef("Diamond",   34000, 0xF3F7FF, 2),
+            new ShellDef("Pip-Squeak", 8, 0xF2A516, 0xF2A516, 0xC4602A, 0),
+            new ShellDef("Tracer", 17, 0xD8142F, 0xEE9F1E, 0xD8142F, 0),
+            new ShellDef("Stinker", 34, 0x9CCB1E, 0x93C21F, 0xF3E3B4, 0),
+            new ShellDef("Woolly Bear", 62, 0x9A3FE0, 0x8B3AD0, 0xF2B52C, 0),
+            new ShellDef("Whizz-Bang", 115, 0x1D55F2, 0x2258EE, 0xF6D25A, 0),
+            new ShellDef("Ship's Biscuit", 230, 0x0FA35A, 0x0FA35A, 0xF0A21E, 1),
+            new ShellDef("Flying Fish", 430, 0x2FC4F5, 0x2FC4F5, 0xF4F1E2, 1),
+            new ShellDef("Pink 'Un", 800, 0xFF2D86, 0xFF2D86, 0xF6C44A, 1),
+            new ShellDef("Dummy Round", 1450, 0xFF5B1C, 0xFF6A22, 0xE2BE86, 1),
+            new ShellDef("Victory Round", 2700, 0xDDF3E8, 0xDDF3E8, 0xF2B52C, 1),
+            new ShellDef("Flying Pig", 5200, 0x46DDE4, 0x46DDE4, 0xC9643A, 2),
+            new ShellDef("Ox-Heart", 9800, 0xE4002B, 0xE4002B, 0xF2E4C4, 2),
+            new ShellDef("Coal Box", 18000, 0x1C1B26, 0x1C1B26, 0xE8A21E, 2),
+            new ShellDef("Last Word", 34000, 0xF3F7FF, 0xF3F7FF, 0xF6C84E, 2),
         };
 
         public static readonly ActDef[] Acts =
         {
-            new ActDef { Name = "The Mint", Place = "Where the money was, before the shelling", Total = 1_000_000, FirstKind = 0, Kinds = 5,
+            new ActDef { Name = "The Mint", Place = "Where the money was, before the shells", Total = 1_000_000, FirstKind = 0, Kinds = 5,
                 Layers = new[]{ .30, .24, .19, .15, .12 }, W = 176, H = 120, Cell = .25f, Slope = 1.05f, StitchPool = 400, Stiffs = 14 },
             new ActDef { Name = "The Dry Dock", Place = "Where the navy was, before the navy", Total = 10_000_000, FirstKind = 5, Kinds = 5,
                 Layers = new[]{ .28, .23, .20, .16, .13 }, W = 240, H = 180, Cell = .4f, Slope = 1.0f, StitchPool = 470, Stiffs = 36 },
@@ -125,25 +126,25 @@ namespace Spoils.Core
             S(Stat.FrenzyGain, .02, "Frenzy builds each second", Fmt.Pct);
             S(Stat.BagCap, 1, "Bag capacity", Fmt.Mult);
             S(Stat.StitchGain, 1, "Stitches from digging", Fmt.Mult);
-            S(Stat.PriceAll, 1, "Cash for every gem", Fmt.Mult);
+            S(Stat.PriceAll, 1, "Cash for every shell", Fmt.Mult);
             S(Stat.LaunchSpeed, 1, "Gun speed", Fmt.Mult);
-            S(Stat.HandsGrab, 4, "Gems per handful", Fmt.Num);
+            S(Stat.HandsGrab, 4, "Shells per handful", Fmt.Num);
             S(Stat.HandsSpeed, 1, "Hand speed", Fmt.Mult);
             S(Stat.HandsGolden, 1, "Every 8th handful", Fmt.Mult);
-            S(Stat.HelmetGrab, 13, "Gems per helmet", Fmt.Num);
+            S(Stat.HelmetGrab, 13, "Shells per helmet", Fmt.Num);
             S(Stat.HelmetSpeed, 1, "Helmet speed", Fmt.Mult);
             S(Stat.HelmetTwin, 0, "Second helmet picks up", Fmt.Pct);
-            S(Stat.SackGrab, 52, "Gems per stuffing", Fmt.Num);
+            S(Stat.SackGrab, 52, "Shells per stuffing", Fmt.Num);
             S(Stat.SackSpeed, 1, "Body Bag speed", Fmt.Mult);
             S(Stat.SackStuff, 1.8, "Held to stuff, takes", Fmt.Mult);
-            S(Stat.VentRate, 150, "Ventilator, gems a second", Fmt.Num);
+            S(Stat.VentRate, 150, "Ventilator, shells a second", Fmt.Num);
             S(Stat.VentWidth, 1.2, "Ventilator width", Fmt.Metre);
             S(Stat.VentSpin, 0, "Spun up, pulls faster by", Fmt.Pct);
-            S(Stat.TurbineRate, 390, "Turbine, gems a second", Fmt.Num);
+            S(Stat.TurbineRate, 390, "Turbine, shells a second", Fmt.Num);
             S(Stat.TurbineWidth, 1.6, "Turbine width", Fmt.Metre);
-            S(Stat.TurbinePolish, 0, "Gems polished on the way in", Fmt.Pct);
-            S(Stat.TurbineShine, .5, "Polished gems earn extra", Fmt.Pct);
-            S(Stat.NetHaul, 3400, "Gems per throw", Fmt.Num);
+            S(Stat.TurbinePolish, 0, "Shells polished on the way in", Fmt.Pct);
+            S(Stat.TurbineShine, .5, "Polished shells earn extra", Fmt.Pct);
+            S(Stat.NetHaul, 3400, "Shells per throw", Fmt.Num);
             S(Stat.NetWidth, 2.4, "Net width", Fmt.Metre);
             S(Stat.NetSpeed, 1, "Net speed", Fmt.Mult);
             S(Stat.NetDrag, 0, "Dragging adds", Fmt.Pct);
@@ -154,23 +155,23 @@ namespace Spoils.Core
             S(Stat.BalloonSpeed, 5, "Balloon speed", Fmt.Speed);
             S(Stat.BalloonRest, 12, "Balloon rests for", Fmt.Sec);
             S(Stat.BalloonLoads, 1, "Trips before resting", Fmt.Num);
-            S(Stat.MortarHaul, 5200, "Gems per shot", Fmt.Num);
+            S(Stat.MortarHaul, 5200, "Shells per shot", Fmt.Num);
             S(Stat.MortarWidth, 4, "Net width", Fmt.Metre);
             S(Stat.MortarSpeed, 1, "Mortar speed", Fmt.Mult);
-            S(Stat.PipeRate, 1900, "Pipeline, gems a second", Fmt.Num);
+            S(Stat.PipeRate, 1900, "Pipeline, shells a second", Fmt.Num);
             S(Stat.PipeWidth, 2.6, "Pipeline width", Fmt.Metre);
             S(Stat.PipeReach, 42, "Works within this far of a standpipe", Fmt.Metre);
             S(Stat.PipeLoose, .2, "Away from a standpipe, works at", Fmt.Pct);
-            S(Stat.DredgeRate, 42, "Each dredger, gems a second", Fmt.Num);
+            S(Stat.DredgeRate, 42, "Each dredger, shells a second", Fmt.Num);
             S(Stat.DredgeWidth, 3.2, "Dredger bite", Fmt.Metre);
             S(Stat.StiffStitches, 1, "Stitches in a stiff", Fmt.Num);
             S(Stat.StiffSense, 0, "Letters glow from", Fmt.Metre);
-            S(Stat.GnatRate, 74, "Each gnat, gems a second", Fmt.Num);
+            S(Stat.GnatRate, 74, "Each gnat, shells a second", Fmt.Num);
             S(Stat.GnatRadius, 3.2, "Squadron spreads", Fmt.Metre);
             S(Stat.GnatSpeed, 14, "Gnat speed", Fmt.Speed);
-            S(Stat.ShaftRate, 420, "Each row of shafts, gems a second", Fmt.Num);
+            S(Stat.ShaftRate, 420, "Each row of shafts, shells a second", Fmt.Num);
             S(Stat.ShaftWidth, 2.5, "Shaft mouth", Fmt.Metre);
-            for (int k = 0; k < KindCount; k++) S(Stat.Price0 + k, 1, Gems[k].Name + " earns", Fmt.Mult);
+            for (int k = 0; k < KindCount; k++) S(Stat.Price0 + k, 1, Shells[k].Name + " earns", Fmt.Mult);
             return d;
         }
 
@@ -184,7 +185,7 @@ namespace Spoils.Core
             new ToolDef{ Id="turbine", Name="Twin Turbine", Act=0, Price=620_000, Mode=ToolMode.Cone, Reach=6f, Blurb="Off a bomber. Worn as a backpack. Tie your hair up." },
             new ToolDef{ Id="net", Name="Camo Net", Act=0, Price=4_200_000, Mode=ToolMode.Throw, Reach=22f, Blurb="Throw, sink, drag. We'd have sold it sooner if we'd seen it." },
             new ToolDef{ Id="mortar", Name="Net Mortar", Act=1, Price=165_000_000, Mode=ToolMode.Throw, Reach=46f, Blurb="A net with opinions about distance." },
-            new ToolDef{ Id="pipe", Name="The Pipeline", Act=1, Price=900_000_000, Mode=ToolMode.Pipe, Reach=11f, Blurb="Clip on near a standpipe. Gems go straight across the river." },
+            new ToolDef{ Id="pipe", Name="The Pipeline", Act=1, Price=900_000_000, Mode=ToolMode.Pipe, Reach=11f, Blurb="Clip on near a standpipe. Shells go straight across the river." },
             new ToolDef{ Id="flare", Name="Flare Pistol", Act=2, Price=16_000_000_000, Mode=ToolMode.Point, Reach=120f, Blurb="Point at a thing. The Gnats will go and ruin it." },
         };
 
@@ -309,17 +310,17 @@ namespace Spoils.Core
         public static readonly PartDef[] Parts =
         {
             new PartDef{ Name="Right Hand", Act=0, At=.03, Stat=Stat.ToolSpeed, Add=.12, Perk="All tools dig 12% faster", Line="Still holding a cigar. Still lit.", Rgb=0xE7B48C },
-            new PartDef{ Name="Moustache", Act=0, At=.22, Stat=Stat.PriceAll, Add=.10, Perk="Every gem earns 10% more", Line="People trust a moustache. That was the whole problem.", Rgb=0xB9672E },
+            new PartDef{ Name="Moustache", Act=0, At=.22, Stat=Stat.PriceAll, Add=.10, Perk="Every shell earns 10% more", Line="People trust a moustache. That was the whole problem.", Rgb=0xB9672E },
             new PartDef{ Name="Left Arm", Act=0, At=.45, Stat=Stat.Reach, Add=1, Perk="Reach 1 m further", Line="Saluting. Won't stop.", Rgb=0x5A6B4A },
             new PartDef{ Name="Stomach", Act=0, At=.70, Stat=Stat.BagCap, Add=.25, Perk="Bags hold 25% more", Line="Contains one entire officers' lunch.", Rgb=0xD9736A },
             new PartDef{ Name="Good Eye", Act=1, At=.08, Stat=Stat.CrowSpeed, Add=.25, Perk="Crows swoop 25% more often", Line="The crows haven't stopped staring at it. It's staring back.", Rgb=0xF3EFE0 },
             new PartDef{ Name="Lungs, Pair", Act=1, At=.30, Stat=Stat.BalloonSpeed, Add=4, Perk="Balloons fly 4 m/s faster", Line="Full of speeches.", Rgb=0xE58FA0 },
-            new PartDef{ Name="Liver", Act=1, At=.55, Stat=Stat.PriceAll, Add=.20, Perk="Every gem earns 20% more", Line="Aged twenty years in oak.", Rgb=0x7A2A34 },
+            new PartDef{ Name="Liver", Act=1, At=.55, Stat=Stat.PriceAll, Add=.20, Perk="Every shell earns 20% more", Line="Aged twenty years in oak.", Rgb=0x7A2A34 },
             new PartDef{ Name="Left Buttock", Act=1, At=.80, Stat=Stat.FrenzyCap, Add=.15, Perk="Frenzy reaches 15% higher", Line="Shot. In retreat. He says it was a very fast advance.", Rgb=0xE9B79A },
             new PartDef{ Name="Legs, Running", Act=2, At=.06, Stat=Stat.ToolSpeed, Add=.20, Perk="All tools dig 20% faster", Line="Found four miles behind the lines.", Rgb=0x4C5A40 },
             new PartDef{ Name="Spine", Act=2, At=.28, Stat=Stat.StitchGain, Add=.15, Perk="15% more stitches from digging", Line="First time anybody's seen it.", Rgb=0xEFE6D0 },
             new PartDef{ Name="Ears, Assorted", Act=2, At=.52, Stat=Stat.GnatRate, Add=10, Perk="Gnats carry 10 more a second", Line="Never used.", Rgb=0xE2A98A },
-            new PartDef{ Name="Heart", Act=2, At=.985, Stat=Stat.PriceAll, Add=.5, Perk="Every gem earns 50% more", Line="Smaller than expected. Bigger than he thought.", Rgb=0xE4002B },
+            new PartDef{ Name="Heart", Act=2, At=.985, Stat=Stat.PriceAll, Add=.5, Perk="Every shell earns 50% more", Line="Smaller than expected. Bigger than he thought.", Rgb=0xE4002B },
         };
     }
 }

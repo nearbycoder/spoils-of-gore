@@ -6,7 +6,7 @@
 // Set once a frame by Lighting.cs. One key light, one flat shadow colour, eight lamps. Nothing in this game is softly lit.
 float4 _MoonDir, _MoonCol, _AmbTop, _AmbBot, _FogCol, _FogCol2, _FogParams;
 float4 _LampPos[8]; float4 _LampCol[8];
-float4 _KindCol[15];       // 14 gems and, last, blood
+float4 _KindCol[15];       // 14 shells and, last, blood
 float _Ink;                // outline width in pixels, 0 on low quality
 
 float Hash11(float n) { n = frac(n * .1031); n *= n + 33.33; n *= n + n; return frac(n); }

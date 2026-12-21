@@ -112,17 +112,17 @@ Roomy|BagCap|.25|4|50|90|10
 Longer Arms|Reach|.5|4|90|78|9"),
             C("tongue", "The Tongue", "Gun & prices", 0, 0xE0607E, @"
 Greased Breech|LaunchSpeed|.3|1|50|94|-1
-Citrine Patter|Price0|.2|1|50|74|0
-Garnet Patter|Price1|.2|2|50|56|1
-Peridot Patter|Price2|.2|2|34|42|2
-Amethyst Patter|Price3|.2|3|66|42|2
-Sapphire Patter|Price4|.2|3|24|24|3
-Citrine Lies|Price0|.3|2|76|24|4
+Pip-Squeak Patter|Price0|.2|1|50|74|0
+Tracer Patter|Price1|.2|2|50|56|1
+Stinker Patter|Price2|.2|2|34|42|2
+Woolly Patter|Price3|.2|3|66|42|2
+Whizz-Bang Patter|Price4|.2|3|24|24|3
+Pip-Squeak Lies|Price0|.3|2|76|24|4
 Bigger Charge|LaunchSpeed|.4|2|18|8|5
-Garnet Lies|Price1|.3|2|82|8|6
-Peridot Lies|Price2|.25|3|36|12|7
-Amethyst Lies|Price3|.25|4|64|12|8
-Sapphire Lies|Price4|.25|5|50|20|9
+Tracer Lies|Price1|.3|2|82|8|6
+Stinker Lies|Price2|.25|3|36|12|7
+Woolly Lies|Price3|.25|4|64|12|8
+Whizz-Bang Lies|Price4|.25|5|50|20|9
 Hair Trigger|LaunchSpeed|.5|3|50|36|11"),
             C("bladder", "The Bladder", "Balloons", 0, 0xF2C84B, @"
 Hold It|BalloonRest|-2|2|50|8|-1
@@ -185,18 +185,18 @@ Folded Small|StitchGain|.1|12|34|76|5
 Sealed with Something|StitchGain|.12|14|34|56|6
 Yours Truly|StiffStitches|1|20|42|46|7"),
             C("liver", "The Liver", "Dry Dock prices", 1, 0xA94A5B, @"
-Emerald Taste|Price5|.25|5|50|8|-1
-Topaz Taste|Price6|.25|7|50|24|0
-Tourmaline Taste|Price7|.25|9|34|32|1
-Spinel Taste|Price8|.25|11|66|32|1
-Opal Taste|Price9|.25|13|50|46|1
+Biscuit Taste|Price5|.25|5|50|8|-1
+Flying Fish Taste|Price6|.25|7|50|24|0
+Pink Taste|Price7|.25|9|34|32|1
+Dummy Taste|Price8|.25|11|66|32|1
+Victory Taste|Price9|.25|13|50|46|1
 Pickled|BagCap|.35|7|50|66|4
 Sea Legs|Walk|.15|6|50|88|5
-Emerald Binge|Price5|.35|6|30|80|6
-Topaz Binge|Price6|.35|8|14|62|7
-Tourmaline Binge|Price7|.3|10|8|46|8
-Spinel Binge|Price8|.3|12|70|80|6
-Opal Binge|Price9|.3|15|86|62|10
+Biscuit Binge|Price5|.35|6|30|80|6
+Flying Fish Binge|Price6|.35|8|14|62|7
+Pink Binge|Price7|.3|10|8|46|8
+Dummy Binge|Price8|.3|12|70|80|6
+Victory Binge|Price9|.3|15|86|62|10
 Dutch Courage|ToolSpeed|.12|11|92|46|11"),
 
             // ------------------------------------------------------------ no man's land
@@ -234,14 +234,14 @@ Whirlpool|ShaftWidth|1.1|16|50|86|6
 No Bottom|ShaftRate|225|22|50|60|7
 Echo|StitchGain|.1|16|50|40|8"),
             C("works", "The Works", "Everything", 2, 0xFFB02E, @"
-Aquamarine Nose|Price10|.3|10|8|80|-1
-Ruby Nose|Price11|.3|14|10|40|0
-Black Nose|Price12|.3|18|28|60|1
-Diamond Nose|Price13|.3|22|38|26|2
-Aquamarine Fever|Price10|.4|12|50|58|3
-Ruby Fever|Price11|.4|16|62|26|4
-Black Fever|Price12|.35|20|72|60|5
-Diamond Fever|Price13|.35|26|90|40|6
+Flying Pig Nose|Price10|.3|10|8|80|-1
+Ox-Heart Nose|Price11|.3|14|10|40|0
+Coal Nose|Price12|.3|18|28|60|1
+Last Word Nose|Price13|.3|22|38|26|2
+Flying Pig Fever|Price10|.4|12|50|58|3
+Ox-Heart Fever|Price11|.4|16|62|26|4
+Coal Fever|Price12|.35|20|72|60|5
+Last Word Fever|Price13|.35|26|90|40|6
 Tireless|ToolSpeed|.15|20|92|80|7
 Count the Fingers|StitchGain|.15|20|66|84|8
 Every Last One|PriceAll|.25|30|36|84|9"),

@@ -1,4 +1,4 @@
-// The body of the pile: what you see between, beneath and beyond the individual gems.
+// The body of the pile: what you see between, beneath and beyond the individual shells.
 Shader "Spoils/PileSkin"
 {
     SubShader
@@ -24,10 +24,10 @@ Shader "Spoils/PileSkin"
             {
                 float3 v = _WorldSpaceCameraPos - i.wp; float d = length(v); v /= d; float px = fwidth(i.wp.x) + fwidth(i.wp.z);
                 float sz = max(.24, px * 2.2); sz = .24 * exp2(ceil(log2(sz / .24))); float2 q = i.wp.xz / sz, b = floor(q); float m = 9, id = 0; float2 best = 0;
-                for (int y = -1; y <= 1; y++) for (int x = -1; x <= 1; x++) { float2 k = b + float2(x, y); float3 hh = Hash23(k + 71.3); float2 e = k + .5 + (hh.xy - .5) * .8 - q; float dd = dot(e, e); if (dd < m) { m = dd; id = hh.z; best = e; } }
-                float3 r3 = Hash23(floor(q + best) + id * 97.0); float k = KindOf(LayerOf(i.s, i.wp.y + .1), r3.x); float3 col = _KindCol[(int)k].rgb;
+                for (int y = -1; y <= 1; y++) for (int x = -1; x <= 1; x++) { float2 k = b + float2(x, y); float3 hh = Hash23(k + 71.3); float2 e = k + .5 + (hh.xy - .5) * .8 - q; float sa, ca; sincos(hh.z * 6.283, sa, ca); float2 el = float2(e.x * ca + e.y * sa, (e.y * ca - e.x * sa) * 1.9); float dd = dot(el, el); if (dd < m) { m = dd; id = hh.z; best = e; } }
+                float3 r3 = Hash23(floor(q + best) + id * 97.0); float k = KindOf(LayerOf(i.s, i.wp.y + .1), r3.x); float3 col = r3.y > .68 ? _KindNose[(int)k].rgb : _KindCol[(int)k].rgb;
                 float3 n = normalize(normalize(i.n) + (r3 - .5) * float3(1.7, .5, 1.7)); if (i.wp.y + .1 > PB(int2(round(ToGrid(i.wp.xz)))) + (r3.z - .5) * .3) k = 14;
-                float3 c = GemLight(col, n, v, i.wp, r3.y, MoonShadow(i.wp + float3(0, .15, 0)), k); float near = saturate((d - 9) / 22); float e = sqrt(m); c *= lerp(.12, 1, step(e, .46)) * lerp(.35, 1, near);
+                float3 c = ShellLight(col, n, v, i.wp, r3.y, MoonShadow(i.wp + float3(0, .15, 0)), k); float near = saturate((d - 9) / 22); float e = sqrt(m); c *= lerp(.12, 1, step(e, .62)) * 1; c = lerp(min(c, .55) * .13, c, near);
                 return float4(CelFog(c, i.wp), 1);
             }
             ENDHLSL

@@ -64,10 +64,10 @@ namespace Spoils
         }
         void Sky(Vector3 at, ToolMath.Bite b, Vector3 mast) { long n = S.DigToSky(at.x, at.z, b.Radius, b.Amount, got, out _); if (n <= 0) return; Mark(at); game.Hud.Pop(n); game.Fly.Collect(at, b.Radius, got, n, hold, new Vector3(.12f, -.10f, .6f), 9, .28f); if (Random.value < .5f) game.Fly.Launch(mast, got, n, 1); }
         // ------------------------------------------------------------------ things that turn up while you dig
-        /// <summary>You did say it was mostly gems.</summary>
+        /// <summary>You did say it was mostly shells.</summary>
         void Finger(Vector3 at) { Gore.I.Fling(at + Vector3.up * .2f, (game.Player.Feet - at).normalized * 1.5f + Vector3.up * Random.Range(4f, 6f) + Random.insideUnitSphere * 1.5f); Gore.I.Spray(at, Vector3.up, 22, 4.5f, .5f); Gore.I.Splat(at, .5f); Sound.Play("squelch", .6f, Random.Range(.9f, 1.3f)); }
         float jam = 9, choke;
-        /// <summary>Every so often the suction tools swallow something that isn't a gem, gag on it, and spit it out.</summary>
+        /// <summary>Every so often the suction tools swallow something that isn't a shell, gag on it, and spit it out.</summary>
         void Cough(float dt)
         {
             bool sucking = Digging && (S.Tool == "vent" || S.Tool == "turbine" || S.Tool == "pipe"); if (choke > 0) { choke -= dt; kick = .35f + .2f * Mathf.Sin(Time.time * 60); if (choke <= 0) { kick = 1.6f; Sound.Play("cough", .9f, Random.Range(.9f, 1.1f)); var f = game.Player.Cam.transform.forward; Gore.I.Fling(Muzzle + f * .3f, f * 9 + Vector3.up * 3.5f + game.Player.Cam.transform.right * Random.Range(-2f, 2f), -1, 1.2f); Gore.I.Spray(Muzzle + f * .2f, f, 40, 9, .35f); if (Random.value < .5f) game.Hud.Splatter(3); game.Player.Shake(.5f); } return; }

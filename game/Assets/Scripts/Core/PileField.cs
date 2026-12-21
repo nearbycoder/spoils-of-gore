@@ -3,10 +3,10 @@ using System;
 namespace Spoils.Core
 {
     /// <summary>
-    /// A pile of up to 100 million gems, stored as a height field.
+    /// A pile of up to 100 million shells, stored as a height field.
     ///
     /// Two properties make this cheap and exact:
-    ///  * What kind of gem you get depends only on *where* it was (strata), so nothing is ever moved, only removed.
+    ///  * What kind of shell you get depends only on *where* it was (strata), so nothing is ever moved, only removed.
     ///  * Digging lowers the surface to min(h, cone). A cone at the angle of repose is Lipschitz with the same slope as
     ///    the pile, and the min of two such functions is too, so the pile always looks slumped without simulating sand.
     /// </summary>
@@ -14,11 +14,11 @@ namespace Spoils.Core
     {
         public readonly ActDef Act; public readonly int W, H; public readonly float Cell, Slope;
         public readonly float[] Height, Floor, Top;
-        /// <summary>Gems standing above this height have blood on them. Cosmetic; digging past it cleans the pile up.</summary>
+        /// <summary>Shells standing above this height have blood on them. Cosmetic; digging past it cleans the pile up.</summary>
         public readonly float[] Wet;
         /// <summary>Offset of all strata boundaries per column, as a fraction of column depth.</summary>
         public readonly float[] Wobble;
-        public readonly double Density;               // gems per cubic metre
+        public readonly double Density;               // shells per cubic metre
         public long Total => Act.Total;
         public long Taken { get; private set; }
         public long Remaining => Total - Taken;
@@ -152,7 +152,7 @@ namespace Spoils.Core
         public float HeightAt(float px, float pz) => Sample(Height, px, pz);
 
         /// <summary>
-        /// Takes up to <paramref name="want"/> gems around a point. Fills <paramref name="got"/> (length KindCount) and returns the count.
+        /// Takes up to <paramref name="want"/> shells around a point. Fills <paramref name="got"/> (length KindCount) and returns the count.
         /// </summary>
         public long Dig(float px, float pz, float radius, double want, long[] got)
         {
@@ -243,8 +243,8 @@ namespace Spoils.Core
         public void MarkAllDirty() { DirtyX0 = 0; DirtyZ0 = 0; DirtyX1 = W - 1; DirtyZ1 = H - 1; Version++; }
         public void ClearDirty() { DirtyX1 = -1; }
 
-        /// <summary>A random spot that still has gems on it; used by crows and the last-few highlighter.</summary>
-        public bool FindGems(Random rng, out float px, out float pz)
+        /// <summary>A random spot that still has shells on it; used by crows and the last-few highlighter.</summary>
+        public bool FindShells(Random rng, out float px, out float pz)
         {
             int start = rng.Next(W * H);
             for (int j = 0; j < W * H; j += 7) { int i = (start + j) % (W * H); if (Height[i] - Floor[i] > .02f) { px = i % W * Cell - SizeX * .5f; pz = i / W * Cell - SizeZ * .5f; return true; } }

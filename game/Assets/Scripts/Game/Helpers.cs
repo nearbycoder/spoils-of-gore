@@ -70,7 +70,7 @@ namespace Spoils
             foreach (var g in dredges)
             {
                 float h = S.Pile.HeightAt(g.at.x, g.at.z), f = S.Pile.Sample(S.Pile.Floor, g.at.x, g.at.z); g.y = Mathf.MoveTowards(g.y, h + .35f, dt * (g.y > h + 3 ? 6 : 1.2f)); g.t.position = new Vector3(g.at.x, g.y + Mathf.Sin(Time.time * 3 + g.at.x) * .05f, g.at.z); float bite = Mathf.Abs(Mathf.Sin(g.tick * 6.283f)) * 34; if (g.jl) { g.jl.localRotation = Quaternion.Euler(0, 0, bite); g.jr.localRotation = Quaternion.Euler(0, 0, -bite); } g.rope.SetPosition(0, g.t.position + Vector3.up * 2.5f); g.rope.SetPosition(1, new Vector3(g.at.x, 60, g.at.z));
-                if (g.y > h + 1) continue; g.tick += dt; if (g.tick < .5f) continue; g.tick -= .5f; if (h - f < .05f) { if (S.Pile.FindGems(rng, out var x, out var z)) { g.at = new Vector3(x, 0, z); g.y += 4; } continue; }
+                if (g.y > h + 1) continue; g.tick += dt; if (g.tick < .5f) continue; g.tick -= .5f; if (h - f < .05f) { if (S.Pile.FindShells(rng, out var x, out var z)) { g.at = new Vector3(x, 0, z); g.y += 4; } continue; }
                 long n = S.DigToSky(g.at.x, g.at.z, (float)S[Stat.DredgeWidth], S[Stat.DredgeRate] * .5, got, out _); AutoRate += n * 2; if (n > 0) { game.Fly.Collect(new Vector3(g.at.x, h, g.at.z), 1.4f, got, n, g.t, Vector3.up * .8f, 3, .6f); if (Random.value < .5f) game.Fly.Launch(g.t.position + Vector3.up * 3, got, n, 1); if (Random.value < .04f) { Gore.I.Fling(g.t.position + Vector3.up, Random.insideUnitSphere * 4 + Vector3.up * 6, -1, 1.3f); Gore.I.Spray(g.t.position, Vector3.up, 26, 5); if ((g.at - game.Player.Feet).magnitude < 20) Sound.Play("squelch", .4f); } }
             }
         }
@@ -86,7 +86,7 @@ namespace Spoils
             if (!bug) { var g = Resources.Load<GameObject>("Models/gnat"); bug = g.GetComponentInChildren<MeshFilter>().sharedMesh; bugMat = new Material(World.Paint); bugMat.SetFloat("_Glow", 3.2f); }
             if (squad == Vector3.zero) { squad = game.Player.Feet + Vector3.up * 3; SquadTarget = new Vector3(0, 0, -60); }
             float h = S.Pile.HeightAt(SquadTarget.x, SquadTarget.z); SquadTarget.y = h; float rad = (float)S[Stat.GnatRadius]; int num = S.SquadronSize; bool stars = S.Pile.Inside(SquadTarget.x, SquadTarget.z) && h - S.Pile.Sample(S.Pile.Floor, SquadTarget.x, SquadTarget.z) > .06f; bare = stars ? 0 : bare + dt;
-            if (bare > .5f && !(Inputs.Dig && S.Tool == "flare")) { bare = 0; if (S.Pile.FindGems(rng, out var x, out var z)) SquadTarget = new Vector3(x, 0, z); }
+            if (bare > .5f && !(Inputs.Dig && S.Tool == "flare")) { bare = 0; if (S.Pile.FindShells(rng, out var x, out var z)) SquadTarget = new Vector3(x, 0, z); }
             squad = Vector3.MoveTowards(squad, SquadTarget + Vector3.up * .8f, dt * (float)S[Stat.GnatSpeed] * 1.8f); bool there = (squad - SquadTarget).magnitude < 4; float now = Time.time;
             if (there) { squadTick += dt; while (squadTick >= .1f) { squadTick -= .1f; var b = ToolMath.Of(S, "flare"); var j = Random.insideUnitCircle * rad; long n = S.DigToSky(SquadTarget.x + j.x, SquadTarget.z + j.y, b.Radius, b.Amount, got, out _); AutoRate += n; if (n <= 0) { bare += .1f; continue; } if (Random.value < .75f) { game.Fly.Collect(SquadTarget + new Vector3(j.x, 0, j.y), rad * .7f, got, n, null, Vector3.zero, 3, .8f); game.Fly.Launch(SquadTarget + new Vector3(j.x, 1.5f, j.y), got, n, 1 + num / 100); } } }
             float dist = Vector3.Distance(squad, game.Player.Feet); Sound.Loop("swarm", Mathf.Clamp01(1 - dist / 70) * .5f, 1 + num / 900f);

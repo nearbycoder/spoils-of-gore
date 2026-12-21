@@ -1,7 +1,7 @@
 using Spoils.Core; using UnityEngine;
 namespace Spoils
 {
-    /// <summary>Feeds the shaders: one hard key light, one flat shadow colour, eight lamps, and a skyline that lights up as the gems arrive.</summary>
+    /// <summary>Feeds the shaders: one hard key light, one flat shadow colour, eight lamps, and a skyline that lights up as the shells arrive.</summary>
     public sealed class Lighting : MonoBehaviour
     {
         public static Lighting I; Light sun; Material sky; readonly Vector4[] lampPos = new Vector4[8], lampCol = new Vector4[8]; public readonly System.Collections.Generic.List<(Vector3 p, float r, Color c)> Lamps = new System.Collections.Generic.List<(Vector3, float, Color)>();

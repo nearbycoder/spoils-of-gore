@@ -1,0 +1,130 @@
+{
+"shells": [
+{
+"name": "Pip-Squeak",
+"half": 1.12,
+"r": 0.44,
+"mouth": 0.6,
+"nose": 0.37,
+"shoulder": 0.82,
+"neck": 0.27
+},
+{
+"name": "Tracer",
+"half": 1.28,
+"r": 0.38,
+"mouth": 0.56,
+"nose": 0.33,
+"shoulder": 0.8,
+"neck": 0.21
+},
+{
+"name": "Stinker",
+"half": 1.05,
+"r": 0.5,
+"mouth": 0.52,
+"nose": 0.46,
+"shoulder": 0.8,
+"neck": 0.36
+},
+{
+"name": "Woolly Bear",
+"half": 1.1,
+"r": 0.54,
+"mouth": 0.55,
+"nose": 0.5,
+"shoulder": 0.84,
+"neck": 0.36
+},
+{
+"name": "Whizz-Bang",
+"half": 1.38,
+"r": 0.39,
+"mouth": 0.58,
+"nose": 0.32,
+"shoulder": 0.78,
+"neck": 0.2
+},
+{
+"name": "Ship's Biscuit",
+"half": 1.2,
+"r": 0.46,
+"mouth": 0.58,
+"nose": 0.43,
+"shoulder": 0.8,
+"neck": 0.3
+},
+{
+"name": "Flying Fish",
+"half": 1.4,
+"r": 0.38,
+"mouth": 0.5,
+"nose": 0.36,
+"shoulder": 0.76,
+"neck": 0.23
+},
+{
+"name": "Pink 'Un",
+"half": 1.12,
+"r": 0.48,
+"mouth": 0.62,
+"nose": 0.42,
+"shoulder": 0.84,
+"neck": 0.3
+},
+{
+"name": "Dummy Round",
+"half": 1.18,
+"r": 0.44,
+"mouth": 0.56,
+"nose": 0.4,
+"shoulder": 0.88,
+"neck": 0.32
+},
+{
+"name": "Victory Round",
+"half": 1.36,
+"r": 0.4,
+"mouth": 0.66,
+"nose": 0.44,
+"shoulder": 0.82,
+"neck": 0.3
+},
+{
+"name": "Flying Pig",
+"half": 1.18,
+"r": 0.54,
+"mouth": 0.5,
+"nose": 0.52,
+"shoulder": 0.78,
+"neck": 0.37
+},
+{
+"name": "Ox-Heart",
+"half": 1.14,
+"r": 0.52,
+"mouth": 0.54,
+"nose": 0.47,
+"shoulder": 0.8,
+"neck": 0.33
+},
+{
+"name": "Coal Box",
+"half": 1.24,
+"r": 0.52,
+"mouth": 0.6,
+"nose": 0.48,
+"shoulder": 0.82,
+"neck": 0.34
+},
+{
+"name": "Last Word",
+"half": 1.42,
+"r": 0.44,
+"mouth": 0.58,
+"nose": 0.38,
+"shoulder": 0.78,
+"neck": 0.24
+}
+]
+}

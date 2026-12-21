@@ -139,3 +139,9 @@ def finish(name, parts, out, ao=.16, rays=18, smooth=16):
                              apply_scale_options='FBX_SCALE_ALL', colors_type='SRGB', mesh_smooth_type='OFF', add_leaf_bones=False, bake_anim=False)
     print(f'MODEL {name}: {tris} tris, {len(parts)} parts, {size:.2f} m')
     return root
+
+def shell(p, loc, rot=(0, 0, 0), s=.1, body='brass', nose='rust', seg=10):
+    """One live round, standing on its base before rot: rim, case, mouth, driving band, nose. Same proportions as the ones in the pile."""
+    m = T(loc, rot); at = lambda z: tuple(m @ Vector((0, 0, z * s)))
+    p.cyl(.49 * s, .13 * s, at(.065), rot, 'brass', seg=seg); p.cyl(.44 * s, 1.24 * s, at(.75), rot, body, seg=seg); p.cyl(.465 * s, .07 * s, at(1.36), rot, 'brass', seg=seg); p.cyl(.40 * s, .16 * s, at(1.48), rot, 'brass', seg=seg)
+    p.lathe([(.37 * s, 0), (.35 * s, .18 * s), (.25 * s, .46 * s), (0, .78 * s)], at(1.54), rot, nose, seg=seg)

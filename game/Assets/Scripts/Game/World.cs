@@ -44,6 +44,7 @@ namespace Spoils
         {
             float Y(float x, float z) => Act == 2 ? PileField.FloorAt(2, x, z) : 0; Vector3 At(float x, float z, float y = 0) => new Vector3(o.x + x, Y(o.x + x, o.z + z) + y, o.z + z);
             var s = Make("gun", root, At(0, 2.2f), 0, 1.35f, true); Gun = s.transform; Cup = s.transform.Find("Cup"); CupHome = Cup ? Cup.localPosition : default; Hopper = s.transform.Find("Hopper"); HopperScale = Hopper ? Hopper.localScale : Vector3.one; Add("gun", "Load the gun", At(0, 2.2f, 1), 3.4f, Gun);
+            Make("loose", root, At(1.5f, -1.5f), 20, 1, false, true); Make("loose", root, At(-1.9f, 2.9f), 140, 1.1f, false, true); Make("standing", root, At(2.0f, 2.6f), 8, 1.1f, false, true); Make("standing", root, At(-3.2f, -.1f), 154, 1, false, true); Make("loose", root, At(-9.3f, -2.4f), 260, .9f, false, true);
             Make("van", root, At(-7.6f, .8f), 164, 1.15f, true); Dray = Make("dray", root, At(-4.5f, -.9f), 150, 1.12f).transform; Add("shop", "Dray's van", At(-5.9f, -1.6f, 1), 3.6f, Dray);
             Make("slab", root, At(7.4f, -.2f), 194, 1.15f, true); Juno = Make("juno", root, At(7.0f, 1.15f), 186, 1.12f).transform; Add("chart", "Let Juno operate", At(7.3f, -1.0f, 1), 3.2f, Juno);
             Rack = Make("rack", root, At(12.8f, -.6f), 205, 1.25f, true).transform; Add("mantel", "The Colonel, so far", At(12.4f, -1.8f, 1), 2.8f, Rack);

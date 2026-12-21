@@ -44,7 +44,7 @@ static class Program
             }
             if (done > 0) t += 2;
         }
-        void Move() { for (int i = 0; i < 12; i++) { float sx = g.Pile.SizeX, sz = g.Pile.SizeZ; double nx = (rng.NextDouble() - .5) * sx, nz = (rng.NextDouble() - .5) * sz; int c = g.Pile.Index((float)nx, (float)nz); if (g.Pile.Height[c] - g.Pile.Floor[c] > .3f) { x = nx; z = nz; return; } } if (g.Pile.FindGems(rng, out var fx, out var fz)) { x = fx; z = fz; } }
+        void Move() { for (int i = 0; i < 12; i++) { float sx = g.Pile.SizeX, sz = g.Pile.SizeZ; double nx = (rng.NextDouble() - .5) * sx, nz = (rng.NextDouble() - .5) * sz; int c = g.Pile.Index((float)nx, (float)nz); if (g.Pile.Height[c] - g.Pile.Floor[c] > .3f) { x = nx; z = nz; return; } } if (g.Pile.FindShells(rng, out var fx, out var fz)) { x = fx; z = fz; } }
         Move();
         while (t < 6 * 3600)
         {

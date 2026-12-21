@@ -88,6 +88,18 @@ def crates():
         for q in (.12, .88): b.box((s * 1.04, s * .84, s * .1), (x, y, z + s * q), (0, 0, r), 'wood2', .01)
         b.box((s * .5, s * .83, s * .2), (x, y, z + s * .5), (0, 0, r), 'cream', 0)
     return [b]
+def loose():     # dropped, on the way to the gun
+    b = Part('Body'); r = R.Random(4)
+    for i in range(9):
+        a = i * 2.4; d = .12 + .15 * i ** .75; s = r.uniform(.16, .21); shell(b, (math.cos(a) * d, math.sin(a) * d, .47 * s), (0, 90, r.uniform(0, 360)), s, r.choice(['brass', 'brass', 'brass', 'green']), r.choice(['rust', 'rust', 'red', 'cream']))
+    return [b]
+def standing():  # in rows, because somebody was once in charge
+    b = Part('Body')
+    for x in range(4):
+        for y in range(2):
+            if (x, y) == (3, 0): shell(b, (.75, -.35, .1), (0, 90, -35), .21); continue
+            shell(b, (x * .24 - .36, y * .24, 0), s=.21)
+    return [b]
 def crane():
     b = Part('Body')
     for x in (-1.6, 1.6):
@@ -159,4 +171,4 @@ def fence(): b = Part('Body'); [b.box((.08, .08, 1.1), (x, 0, .55), c='iron2', b
 def press(): # the Mint's own coin press, now a landmark
     b = Part('Body'); b.box((3.2, 2.4, .6), (0, 0, .3), c='iron2', bev=.05); [b.box((.5, 1.0, 4.4), (x * 1.2, 0, 2.6), c='green', bev=.05) for x in (-1, 1)]; b.box((3.4, 1.4, 1.0), (0, 0, 5.0), c='green', bev=.08); b.cyl(.3, 2.6, (0, 0, 3.6), c='steel', seg=12); b.cyl(.8, .5, (0, 0, 2.2), c='steel', seg=16); b.cyl(.9, .6, (0, 0, .9), c='iron', seg=16); b.torus(1.2, .12, (0, 0, 6.1), c='brass', seg=18, ring=5); b.box((2.4, .12, .12), (0, 0, 6.1), c='brass', bev=0); b.box((.12, 2.4, .12), (0, 0, 6.1), c='brass', bev=0); b.cyl(.15, .8, (0, 0, 5.8), c='steel', seg=8); b.box((1.4, .05, .4), (0, -.72, 5.0), c='brass', bev=.01)
     b.tube([(.5, -.5, 1.25), (.9, -.9, 1.3), (1.0, -1.2, .9)], .09, 'green', 6); b.box((.12, .08, .16), (1.0, -1.25, .75), c='grey', bev=.02); b.ball(.4, (.3, -.4, 1.2), (1, 1, .1), c='blood', sub=1); return [b]
-ALL = dict(column=column, column2=column2, wall=wall, wall2=wall2, wall3=wall3, rubble=rubble, statue=statue, sandbags=sandbags, wire=wire, floodlight=floodlight, gate=gate, deadtree=deadtree, tank=tank, plane=plane, drum=drum, crates=crates, crane=crane, warehouse=warehouse, bollard=bollard, anchor=anchor, ship=ship, sub=sub, seamine=seamine, boat=boat, standpipe=standpipe, windmill=windmill, chapel=chapel, grave=grave, rock=rock, pole=pole, trench=trench, cafe=cafe, searchlight=searchlight, fence=fence, press=press)
+ALL = dict(column=column, column2=column2, wall=wall, wall2=wall2, wall3=wall3, rubble=rubble, statue=statue, sandbags=sandbags, wire=wire, floodlight=floodlight, gate=gate, deadtree=deadtree, tank=tank, plane=plane, drum=drum, crates=crates, loose=loose, standing=standing, crane=crane, warehouse=warehouse, bollard=bollard, anchor=anchor, ship=ship, sub=sub, seamine=seamine, boat=boat, standpipe=standpipe, windmill=windmill, chapel=chapel, grave=grave, rock=rock, pole=pole, trench=trench, cafe=cafe, searchlight=searchlight, fence=fence, press=press)

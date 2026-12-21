@@ -16,3 +16,4 @@ tools/sim/obj/
 __pycache__/
 .venv/
 *.keystore
+audio/out/

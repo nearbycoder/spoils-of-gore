@@ -4,9 +4,9 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>Spoils of Gore</title>
-<meta name="description" content="Dig 111 million gems out of a crater, fire them across a river, and have better limbs sewn on. A free, open source digging game with a lot of cartoon gore.">
+<meta name="description" content="Dig 111 million live shells out of a crater, fire them across a river, and have better limbs sewn on. A free, open source digging game with a lot of cartoon gore.">
 <meta property="og:title" content="Spoils of Gore">
-<meta property="og:description" content="Dig 111 million gems out of a crater, fire them across a river, and have better limbs sewn on. Free, open source, plays in your browser.">
+<meta property="og:description" content="Dig 111 million live shells out of a crater, fire them across a river, and have better limbs sewn on. Free, open source, plays in your browser.">
 <meta property="og:image" content="https://nearbycoder.github.io/spoils-of-gore/media/share.jpg">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="theme-color" content="#100e13">
@@ -51,6 +51,7 @@ nav a{background:var(--ink);padding:10px 14px;text-decoration:none;font-weight:6
 .area:nth-of-type(even) .in{grid-template-columns:7fr 5fr}.area:nth-of-type(even) .film{order:-1}
 .num{font:400 clamp(38px,5.4vw,76px)/1 Stencil,Impact,sans-serif;font-variant-numeric:tabular-nums}.area h2{font-size:clamp(26px,2.6vw,36px);margin-top:6px}
 .film{border:5px solid var(--ink);background:var(--ink);aspect-ratio:16/9;width:100%}
+.wide{aspect-ratio:21/9;object-fit:cover;margin-top:48px}
 .mint{background:#14213f}.dock{background:#8a5c0c}.land{background:#5c1220}
 
 .swap{background:var(--paper);color:var(--ink)}
@@ -72,24 +73,25 @@ footer{padding:36px max(5vw,20px) 56px;border-top:3px solid #423a3a;color:#c8bca
 </head>
 <body>
 <header class="hero">
-  <video data-loop poster="media/dig.jpg" src="media/dig.mp4" muted loop playsinline preload="metadata" aria-label="Sucking citrines off a hill of gems with a ventilator"></video>
+  <video data-loop poster="media/gun.jpg" src="media/gun.mp4" muted loop playsinline preload="metadata" aria-label="The field gun firing brass shells across the river, past the moon"></video>
   <nav aria-label="Main"><a href="#areas">The piles</a><a href="#gore">The gore</a><a href="#get">Downloads</a><a href="https://github.com/nearbycoder/spoils-of-gore">Source</a></nav>
   <div class="sign">
     <h1>Spoils of Gore</h1>
-    <p>The war is over and the crater is full of gems. You are Private Parts, sewn together from whoever was nearest. Start digging.</p>
+    <p>On Tuesday, at lunchtime, 111 million shells came down and hardly any went off. It was the weight that ended the war. You are Private Parts, sewn together from whoever was nearest. Start digging.</p>
     <div class="go"><a class="btn" href="play/">Play in your browser</a><a class="btn alt" href="#get">Download</a></div>
   </div>
 </header>
 <main>
 <section class="band do"><div class="in">
   <h2>Dig, fire, get paid, get sewn</h2>
-  <p class="lead">Every gem you see is really there, and all of them have to go. A run takes about an hour and a half, and there is usually something new to buy or have sewn on within twenty seconds.</p>
+  <p class="lead">Every bell, bedstead and frying pan in the city got melted down to make these shells, and the widows want their brass back. Every one you see is really there, and all of them have to go. A run takes about an hour and a half, and there is usually something new to buy or have sewn on within twenty seconds.</p>
   <ol class="steps">
     <li><h3>Dig</h3><p>With your hands, to begin with. They came with you, mostly.</p></li>
-    <li><h3>Fire</h3><p>Load the field gun and shell the Widows’ Fund across the river. They pay by the gem.</p></li>
+    <li><h3>Fire</h3><p>Load the field gun and send the brass home to the Widows’ Fund, at speed. They pay by the round.</p></li>
     <li><h3>Buy</h3><p>9 tools, 25 bags, and crows, balloons, dredgers and wind-up aeroplanes to dig while you do.</p></li>
     <li><h3>Get sewn</h3><p>214 grafts across 19 organs. New elbows, a second stomach, somebody else’s lungs.</p></li>
   </ol>
+  <video class="film wide" data-loop poster="media/dig.jpg" src="media/dig.mp4" muted loop playsinline preload="none" aria-label="Sucking brass shells off a hill of them with a ventilator"></video>
 </div></section>
 <section class="tools" aria-label="The nine tools">
   <figure><img src="img/hands.png" alt="" width="192" height="192" loading="lazy"><b>Bare Hands</b><span>They came with you. Mostly.</span></figure>
@@ -99,24 +101,24 @@ footer{padding:36px max(5vw,20px) 56px;border-top:3px solid #423a3a;color:#c8bca
   <figure><img src="img/turbine.png" alt="" width="192" height="192" loading="lazy"><b>Twin Turbine</b><span>Off a bomber. Tie your hair up.</span></figure>
   <figure><img src="img/net.png" alt="" width="192" height="192" loading="lazy"><b>Camo Net</b><span>We’d have sold it sooner if we’d seen it.</span></figure>
   <figure><img src="img/mortar.png" alt="" width="192" height="192" loading="lazy"><b>Net Mortar</b><span>A net with opinions about distance.</span></figure>
-  <figure><img src="img/pipe.png" alt="" width="192" height="192" loading="lazy"><b>The Pipeline</b><span>Gems go straight across the river.</span></figure>
+  <figure><img src="img/pipe.png" alt="" width="192" height="192" loading="lazy"><b>The Pipeline</b><span>Shells go straight across the river.</span></figure>
   <figure><img src="img/flare.png" alt="" width="192" height="192" loading="lazy"><b>Flare Pistol</b><span>Point at a thing. The Gnats will go and ruin it.</span></figure>
 </section>
 <div id="areas">
-<section class="band area mint"><div class="in"><div><p class="num">1,000,000</p><h2>The Mint</h2><p class="lead">Where the money was, before the shelling. When your pockets are full, tread on a landmine. It throws you straight back to the gun, more or less in one piece.</p></div><video class="film" data-loop poster="media/fly.jpg" src="media/fly.mp4" muted loop playsinline preload="none" aria-label="Flying back to the gun off a landmine, then firing"></video></div></section>
-<section class="band area dock"><div class="in"><div><p class="num">10,000,000</p><h2>The Dry Dock</h2><p class="lead">Peridots to the horizon. Fire nets out of a mortar while the cranes and dredgers get on with it.</p></div><video class="film" data-loop poster="media/dock.jpg" src="media/dock.mp4" muted loop playsinline preload="none" aria-label="Firing a net mortar across a green hill of gems"></video></div></section>
+<section class="band area mint"><div class="in"><div><p class="num">1,000,000</p><h2>The Mint</h2><p class="lead">Where the money was, before the shells. When your pockets are full, tread on a landmine. It throws you straight back to the gun, more or less in one piece.</p></div><video class="film" data-loop poster="media/fly.jpg" src="media/fly.mp4" muted loop playsinline preload="none" aria-label="Flying back to the gun off a landmine, then firing"></video></div></section>
+<section class="band area dock"><div class="in"><div><p class="num">10,000,000</p><h2>The Dry Dock</h2><p class="lead">Navy shells to the horizon, green to match the seasickness. Fire nets out of a mortar while the cranes and dredgers get on with it.</p></div><video class="film" data-loop poster="media/dock.jpg" src="media/dock.mp4" muted loop playsinline preload="none" aria-label="Firing a net mortar across a green hill of shells"></video></div></section>
 <section class="band area land"><div class="in"><div><p class="num">100,000,000</p><h2>No Man’s Land</h2><p class="lead">Both armies came for this one. Point a flare at the far side and let a squadron of wind-up aeroplanes strip it bare.</p></div><video class="film" data-loop poster="media/land.jpg" src="media/land.mp4" muted loop playsinline preload="none" aria-label="Directing a swarm of toy planes with a flare"></video></div></section>
 </div>
 <section class="band swap" id="gore"><div class="in">
   <h2>There is quite a lot of blood</h2>
   <p class="lead">The dead have letters in their pockets, and opening one up is messy. If that isn’t for you, one switch in Settings turns every drop into confetti. Try it here.</p>
   <div class="pick" role="group" aria-label="Gore or confetti"><button id="g" aria-pressed="true">Gore</button><button id="c" aria-pressed="false">Confetti</button></div>
-  <div class="stage" id="stage"><video data-loop poster="media/gore.jpg" src="media/gore.mp4" muted loop playsinline preload="none" aria-label="A stiff bursts and paints the gems red"></video><video data-loop poster="media/confetti.jpg" src="media/confetti.mp4" muted loop playsinline preload="none" aria-label="The same stiff bursts into confetti"></video></div>
+  <div class="stage" id="stage"><video data-loop poster="media/gore.jpg" src="media/gore.mp4" muted loop playsinline preload="none" aria-label="A stiff bursts and paints the shells red"></video><video data-loop poster="media/confetti.jpg" src="media/confetti.mp4" muted loop playsinline preload="none" aria-label="The same stiff bursts into confetti"></video></div>
 </div></section>
 <section class="band who"><div class="in">
   <h2>You won’t be lonely</h2>
   <div class="cast">
-    <div><img src="img/face_colonel.png" alt="" width="192" height="192" loading="lazy"><h3>Colonel Pike</h3><p>Your commanding officer, from the neck up.</p><blockquote>The war ended on Tuesday, at lunchtime. We ran out of people.</blockquote></div>
+    <div><img src="img/face_colonel.png" alt="" width="192" height="192" loading="lazy"><h3>Colonel Pike</h3><p>Your commanding officer, from the neck up.</p><blockquote>It was the weight that ended the war. We ran out of people.</blockquote></div>
     <div><img src="img/face_dray.png" alt="" width="192" height="192" loading="lazy"><h3>Dray</h3><p>Sells surplus out of a van. All of it recent.</p><blockquote>One previous owner, no returns, mind the arm, it’s mine, I’m looking for it.</blockquote></div>
     <div><img src="img/face_juno.png" alt="" width="192" height="192" loading="lazy"><h3>Juno</h3><p>The surgeon. Works fast, asks nobody.</p><blockquote>Bring me stitches and I’ll sew better bits on you. There’s no shortage of bits.</blockquote></div>
   </div>

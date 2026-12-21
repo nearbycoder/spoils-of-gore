@@ -59,7 +59,7 @@ namespace Spoils.Core
         public double this[Stat s] => stats[(int)s];
         public int CountOf(ItemKind k) => counts[(int)k];
         public double Capacity => Math.Floor(BagBase * this[Stat.BagCap]);
-        public double Price(int kind) => Defs.Gems[kind].Price * this[Stat.Price0 + kind] * this[Stat.PriceAll] * (1 + Tour);
+        public double Price(int kind) => Defs.Shells[kind].Price * this[Stat.Price0 + kind] * this[Stat.PriceAll] * (1 + Tour);
 
         public void Recompute()
         {
@@ -105,7 +105,7 @@ namespace Spoils.Core
 
         // ------------------------------------------------------------------ collecting
         static double StitchCurve(ActDef a, double taken) => a.StitchPool * Math.Sqrt(taken / a.Total);
-        public double GemsToNextStitch()
+        public double ShellsToNextStitch()
         {
             var a = Pile.Act; double need = (1 - StitchBank) / (this[Stat.StitchGain] * (1 + .25 * Tour)); double now = StitchCurve(a, Pile.Taken), r = (now + need) / a.StitchPool; return Math.Max(1, r * r * a.Total - Pile.Taken);
         }
@@ -136,7 +136,7 @@ namespace Spoils.Core
             for (int k = 0; k < got.Length; k++) if (got[k] > 0) paid += got[k] * Price(k); paid *= bonus; Pay(paid); Credit(got, n); return n;
         }
         public void Pay(double s) { Cash += s; Earned += s; }
-        /// <summary>Polish is paid the moment a gem is polished, so the bag only has to remember kinds.</summary>
+        /// <summary>Polish is paid the moment a shell is polished, so the bag only has to remember kinds.</summary>
         public double PolishBonus(long[] got) { double v = 0; for (int k = 0; k < got.Length; k++) v += got[k] * Price(k); v *= Math.Min(1, this[Stat.TurbinePolish]) * this[Stat.TurbineShine]; return v; }
 
         public double BagValue() { double v = 0; for (int k = 0; k < Bag.Length; k++) v += Bag[k] * Price(k); return v; }

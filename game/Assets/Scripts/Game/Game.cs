@@ -8,7 +8,7 @@ namespace Spoils
     {
         public static Game I; public GameState S; public World World; public Player Player; public ToolRig Tools; public Helpers Helpers; public Fly Fly; public Hud Hud; public PileView Pile; public Gore Gore; public Lighting Light; public Teller Teller; public Mode Mode = Mode.Title;
         public Vector3 LastBite; public float LastBiteTime = -99; float saveIn = 20, checkIn, fireIn, senseIn, cup, cupV; public Station Near; public int NearStiff = -1; Transform nearStiffT; bool busy; public bool HasSave, Ready; double lastFired; int fired_;
-        static readonly int[] LetterOffset = { 0, 14, 50 }; public const string Version = "1.0.0";
+        static readonly int[] LetterOffset = { 0, 14, 50 }; public const string Version = "1.1.0";
         public static string SavePath => Path.Combine(Application.persistentDataPath, "spoils.json");
 
         void Awake()
@@ -39,7 +39,7 @@ namespace Spoils
         {
             if (busy) return; StartCoroutine(Go()); IEnumerator Go()
             {
-                busy = true; yield return Hud.Fade(1, .7f); if (fresh) { S.StartFresh(0); HasSave = false; } EnterWorld(); Hud.HideTitle(); Mode = Mode.Play; Lock(true); Teller.Clear(); yield return null; yield return Hud.Fade(0, 1.2f); Hud.Card(Defs.Acts[S.Act].Name, S.Act == 0 && S.Pile.Taken == 0 ? Defs.Acts[0].Place : Words.Full(S.Pile.Remaining) + " gems to go"); busy = false;
+                busy = true; yield return Hud.Fade(1, .7f); if (fresh) { S.StartFresh(0); HasSave = false; } EnterWorld(); Hud.HideTitle(); Mode = Mode.Play; Lock(true); Teller.Clear(); yield return null; yield return Hud.Fade(0, 1.2f); Hud.Card(Defs.Acts[S.Act].Name, S.Act == 0 && S.Pile.Taken == 0 ? Defs.Acts[0].Place : Words.Full(S.Pile.Remaining) + " shells to go"); busy = false;
             }
         }
         void Travel(int act)
@@ -50,7 +50,7 @@ namespace Spoils
             }
         }
         public void ToTitle() { Save(); HasSave = true; Teller.Clear(); Mode = Mode.Title; Hud.CloseScreen(false); Lock(false); Hud.ShowTitle(); }
-        public void Tour() { if (busy) return; StartCoroutine(Go()); IEnumerator Go() { busy = true; yield return Hud.Fade(1, 1); Hud.CloseScreen(false); S.StartFresh(S.Tour + 1); EnterWorld(); Mode = Mode.Play; Lock(true); Save(); yield return Hud.Fade(0, 1.2f); Hud.Card("Another Tour", "Every gem earns ×" + (S.Tour + 1) + ". It's about the next war."); busy = false; } }
+        public void Tour() { if (busy) return; StartCoroutine(Go()); IEnumerator Go() { busy = true; yield return Hud.Fade(1, 1); Hud.CloseScreen(false); S.StartFresh(S.Tour + 1); EnterWorld(); Mode = Mode.Play; Lock(true); Save(); yield return Hud.Fade(0, 1.2f); Hud.Card("Another Tour", "Every shell earns ×" + (S.Tour + 1) + ". It's about the next war."); busy = false; } }
 
         // ------------------------------------------------------------------ frame
         public static void Lock(bool on) { if (Inputs.Fake || Inputs.Mobile) return; Cursor.lockState = on ? CursorLockMode.Locked : CursorLockMode.None; Cursor.visible = !on; }
@@ -75,7 +75,7 @@ namespace Spoils
         }
         public string UsePrompt()
         {
-            if (NearStiff >= 0) return "Open him up"; if (Near == null) return ""; switch (Near.Id) { case "gun": return CanFinish ? "Fire the Colonel" : S.BagCount >= 1 ? "Load the gun" : ""; case "gate": return S.Act == 2 ? "" : S.GateOpen ? Near.Prompt : "Shut until every last gem is out"; default: return Near.Prompt; }
+            if (NearStiff >= 0) return "Open him up"; if (Near == null) return ""; switch (Near.Id) { case "gun": return CanFinish ? "Fire the Colonel" : S.BagCount >= 1 ? "Load the gun" : ""; case "gate": return S.Act == 2 ? "" : S.GateOpen ? Near.Prompt : "Shut until every last shell is out"; default: return Near.Prompt; }
         }
         public bool CanFinish => S.Act == 2 && !S.Finished && S.ActDone && S.Beats.Contains("landdone") && !Teller.Busy;
         void Use(Station s)
@@ -118,7 +118,7 @@ namespace Spoils
         }
         void Check()
         {
-            if (!S.GateOpen && S.Act < 2 && S.ActDone) { S.GateOpen = true; World.OpenGate(); Sound.Play("gate", 1); Hud.Card("Not a gem left", S.Act == 0 ? "The gate to the dry dock is open" : "The harbour gate is open"); saveIn = 1; }
+            if (!S.GateOpen && S.Act < 2 && S.ActDone) { S.GateOpen = true; World.OpenGate(); Sound.Play("gate", 1); Hud.Card("Not a shell left", S.Act == 0 ? "The gate to the dry dock is open" : "The harbour gate is open"); saveIn = 1; }
             foreach (var b in Story.Beats) if (b.Act == S.Act && !S.Beats.Contains(b.Id) && b.When(S)) { S.Beats.Add(b.Id); Teller.Say(b.Lines); break; }
             while (S.Quest < Story.Quests.Length) { var q = Story.Quests[S.Quest]; if (q.Act > S.Act || !(q.Act < S.Act || q.Done(S))) break; S.Quest++; if (q.Act == S.Act) { S.Stitches++; Hud.QuestDone(q); Sound.Play("medal", .45f, 1.2f); break; } }
             foreach (var m in Story.Medals) if (!S.Medals.Contains(m.Id) && m.Got(S)) { S.Medals.Add(m.Id); Hud.Medal(m); Sound.Play("medal", .7f); break; }

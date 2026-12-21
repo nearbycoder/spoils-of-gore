@@ -25,7 +25,7 @@ html,body{margin:0;height:100%;background:#0e0b10;color:#efe2c2;overflow:hidden;
 <div id="turn">Better sideways.</div>
 <script>
 const $=q=>document.querySelector(q), say=t=>$('#say').textContent=t, canvas=$('#game');
-const lines=['Digging the Colonel out','Counting fingers','Losing count of fingers','Oiling the field gun','Forging the paperwork','Rinsing the gems'];
+const lines=['Digging the Colonel out','Counting fingers','Losing count of fingers','Oiling the field gun','Forging the paperwork','Checking which ones tick'];
 let n=0; const talk=setInterval(()=>say(lines[++n%lines.length]),2600);
 const touch=matchMedia('(pointer:coarse)').matches;
 const config={
@@ -44,7 +44,7 @@ try{ delete WebAssembly.promising; delete WebAssembly.Suspending; }catch(e){}
 { const ask=canvas.requestPointerLock; canvas.requestPointerLock=function(o){ try{ const r=ask&&ask.call(this,o); return r&&r.catch?r.catch(()=>{}):r; }catch(e){} }; }
 canvas.addEventListener('contextmenu',e=>e.preventDefault());
 addEventListener('keydown',e=>{ if(e.code==='Tab'||e.code==='Space') e.preventDefault(); });
-if(!document.createElement('canvas').getContext('webgl2')){ clearInterval(talk); say('This browser has no WebGL 2, so the gems would have to be imagined.'); }
+if(!document.createElement('canvas').getContext('webgl2')){ clearInterval(talk); say('This browser has no WebGL 2, so the shells would have to be imagined.'); }
 else{
   const s=document.createElement('script'); s.src='Build/{{{ LOADER_FILENAME }}}';
   s.onload=()=>createUnityInstance(canvas,config,p=>$('#bar i').style.width=100*p+'%').then(u=>{ clearInterval(talk); $('#load').style.display='none'; canvas.focus(); window.spoils=u; }).catch(e=>{ clearInterval(talk); say(String(e)); });

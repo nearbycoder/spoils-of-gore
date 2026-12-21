@@ -9,6 +9,7 @@ namespace Spoils
         {
             if (what == "named") what = "mantel"; if (open == "") Sound.Play("open", .5f); open = what; openedAt = Time.frameCount; if (g.Mode == Mode.Play) g.Mode = Mode.Screen; Inputs.TouchMove = Vector2.zero; Inputs.TouchDig = false; Game.Lock(false); Cap(false); if (what == "chart") organ = Best(); Rebuild(true);
         }
+        public void Tab(int k) { tab = k; dirty = true; }
         void Cap(bool on) { if (!on) letter.EnableInClassList("on", false); }
         public void CloseScreen(bool resume)
         {
@@ -42,7 +43,7 @@ namespace Spoils
                 var kind = Kinds[k]; if (!Defs.Items.Any(i => i.Kind == kind && i.Act <= S.Act && i.Price > 0)) continue; var it = S.NextOf(kind); int have = S.CountOf(kind); if (it == null) { ItemDef lastOne = Defs.Items.Last(i => i.Kind == kind && S.Owned.Contains(i.Id)); var sold = goods.Box("tag sold"); sold.Icon(IconId(lastOne)); sold.Text("kd", KindName[k]); sold.Text("nm", "Sold out"); sold.Text("bl", S.Act < 2 && Defs.Items.Any(i => i.Kind == kind && i.Act > S.Act) ? "Dray says there'll be more where you're going." : "You have cleaned him out."); continue; }
                 var b = goods.Btn("tag", "", () => Buy(it)); b.Icon(IconId(it)); b.Text("kd", KindName[k] + (have > 0 && kind != ItemKind.Tool && kind != ItemKind.Bag && kind != ItemKind.Hole ? "  ×" + have : "")); b.Text("nm", it.Name); b.Text("bl", it.Blurb); b.Text("fx", What(it)); b.Box("sp"); b.Text("pr", "$" + Words.Big(it.Price)); var bar = b.Bar(); liveBars.Add((bar, () => S.Cash / it.Price)); live.Add((b, () => S.CanBuy(it), "can")); live.Add((b, () => !S.CanBuy(it), "no"));
             }
-            var ef = shelf.Box("effects"); int got = S.CountOf(ItemKind.Effect); ef.Text("hd h", "Personal effects"); ef.Text("sb", $"What was in their pockets. Every one makes every gem pay {Defs.EffectBonus * 100:0}% more. So far: +{got * Defs.EffectBonus * 100:0}%."); var nx = S.NextOf(ItemKind.Effect);
+            var ef = shelf.Box("effects"); int got = S.CountOf(ItemKind.Effect); ef.Text("hd h", "Personal effects"); ef.Text("sb", $"What was in their pockets. Every one makes every shell pay {Defs.EffectBonus * 100:0}% more. So far: +{got * Defs.EffectBonus * 100:0}%."); var nx = S.NextOf(ItemKind.Effect);
             if (nx != null) { var b = ef.Btn("nextef", "", () => Buy(nx)); b.Icon(nx.Id); var t = b.Box("grow"); t.Text("nm", nx.Name); t.Text("bl", nx.Blurb); t.Text("pr", "$" + Words.Big(nx.Price)); live.Add((b, () => S.CanBuy(nx), "can")); live.Add((b, () => !S.CanBuy(nx), "no")); } else ef.Text("sb", "You have the lot. There is nobody left with pockets.");
             var grid = ef.Box("wrap"); foreach (var i in Defs.Items) if (i.Kind == ItemKind.Effect) { bool own = S.Owned.Contains(i.Id); var e = grid.Box("ef" + (own ? " have" : i == nx ? " next" : "")); if (own) e.Icon(i.Id); }
         }
@@ -51,9 +52,9 @@ namespace Spoils
         {
             switch (i.Kind)
             {
-                case ItemKind.Tool: { var b = ToolMath.Of(S, i.Id, 0, 1, 1, true); var now = ToolMath.Of(S, S.Tool, 0, 1, 1, true); return "About " + Words.Big(b.Rate) + " gems a second (now " + Words.Big(Math.Max(1, now.Rate)) + ")"; }
+                case ItemKind.Tool: { var b = ToolMath.Of(S, i.Id, 0, 1, 1, true); var now = ToolMath.Of(S, S.Tool, 0, 1, 1, true); return "About " + Words.Big(b.Rate) + " shells a second (now " + Words.Big(Math.Max(1, now.Rate)) + ")"; }
                 case ItemKind.Bag: return "Holds " + Words.Big(Math.Floor(i.Value * S[Stat.BagCap])) + " (now " + Words.Big(S.Capacity) + ")"; case ItemKind.Crow: return "Each works at " + Words.Of(Stat.CrowPower, S[Stat.CrowPower]) + " of your tool"; case ItemKind.Balloon: return "Lifts " + Words.Of(Stat.BalloonCarry, Math.Min(1, S[Stat.BalloonCarry])) + " of a full bag";
-                case ItemKind.Dredge: return Words.Full(S[Stat.DredgeRate]) + " gems a second, forever"; case ItemKind.Shaft: return Words.Full(S[Stat.ShaftRate]) + " gems a second a row"; case ItemKind.Squadron: return S.SquadronSize + " Gnats become " + S.SquadronSize * 2; default: return "Empties your bag wherever you stand";
+                case ItemKind.Dredge: return Words.Full(S[Stat.DredgeRate]) + " shells a second, forever"; case ItemKind.Shaft: return Words.Full(S[Stat.ShaftRate]) + " shells a second a row"; case ItemKind.Squadron: return S.SquadronSize + " Gnats become " + S.SquadronSize * 2; default: return "Empties your bag wherever you stand";
             }
         }
 
@@ -78,24 +79,24 @@ namespace Spoils
         void Note(int i)
         {
             hover = i; var o = Defs.Organs[organ]; var n = o.Nodes[i]; note.Clear(); bool cut = S.IsCut(organ, i); note.Text("nm h", n.Name); note.Text("of", o.Name); note.Text("fx", Defs.Stats[(int)n.Stat].Label); double v = S[n.Stat]; note.Text("ch h", cut ? Words.Of(n.Stat, v) : Words.Of(n.Stat, v) + " > " + Words.Of(n.Stat, v + n.Add));
-            note.Text("co", cut ? "Sewn on." : !S.Reachable(organ, i) ? "Needs something to be attached to." : S.CanCut(organ, i) ? n.Cost + (n.Cost == 1 ? " stitch. Click to have it done." : " stitches. Click to have it done.") : "Needs " + n.Cost + " stitches. You have " + S.Stitches + ".");
+            note.Text("co", cut ? "Sewn on." : !S.Reachable(organ, i) ? "Needs something to be attached to." : S.CanCut(organ, i) ? n.Cost + (n.Cost == 1 ? " stitch. Click to have it done." : " stitches. Click to have it done.") : "Needs " + n.Cost + (n.Cost == 1 ? " stitch" : " stitches") + ". You have " + S.Stitches + ".");
         }
 
         // ------------------------------------------------------------------ the Colonel's file
         void File(VisualElement s)
         {
-            Top(s, "The file", "Everything we've found, and who it used to be.", false); var tabs = s.Box("tabs"); string[] names = { $"The Colonel  {S.Found.Count}/{Defs.Parts.Length}", $"Letters  {S.Read.Count}/{Story.Letters.Length}", $"Medals  {S.Medals.Count}/{Story.Medals.Length}", "Gems" }; for (int i = 0; i < names.Length; i++) { int k = i; tabs.Btn("tab" + (tab == i ? " on" : ""), names[i], () => { tab = k; scroll = null; dirty = true; }); }
+            Top(s, "The file", "Everything we've found, and who it used to be.", false); var tabs = s.Box("tabs"); string[] names = { $"The Colonel  {S.Found.Count}/{Defs.Parts.Length}", $"Letters  {S.Read.Count}/{Story.Letters.Length}", $"Medals  {S.Medals.Count}/{Story.Medals.Length}", "Shells" }; for (int i = 0; i < names.Length; i++) { int k = i; tabs.Btn("tab" + (tab == i ? " on" : ""), names[i], () => { tab = k; scroll = null; dirty = true; }); }
             var sv = new ScrollView(ScrollViewMode.Vertical) { horizontalScrollerVisibility = ScrollerVisibility.Hidden }; sv.style.flexGrow = 1; s.Add(sv); scroll = sv; var w = sv.contentContainer.Box("wrap");
             if (tab == 0) for (int i = 0; i < Defs.Parts.Length; i++) { var p = Defs.Parts[i]; bool got = S.Found.Contains(i); var e = w.Box("part" + (got ? " got" : "")); if (got) e.Icon("part_" + i); var t = e.Box("grow"); t.style.flexShrink = 1; t.style.flexBasis = 0; t.Text("nm h", got ? p.Name : "Missing"); t.Text("bl", got ? p.Line : "Last seen above " + Defs.Acts[p.Act].Name + "."); if (got) t.Text("fx", p.Perk + "."); }
             else if (tab == 1) { if (S.Read.Count == 0) w.Text("none", "Every stiff in the pile has a letter on him that never got posted. Dig one out and open him up."); foreach (var i in S.Read) w.Text("post", Story.Letters[i]); }
             else if (tab == 2) foreach (var m in Story.Medals) { bool got = S.Medals.Contains(m.Id); var e = w.Box("medal" + (got ? " got" : "")); e.Text("nm h", m.Name); e.Text("bl", m.Text); }
-            else for (int k = 0; k < Defs.KindCount; k++) { var d = Defs.Gems[k]; bool seen = S.Act > d.Act || S.Act == d.Act && S.LayerSeen(k); var e = w.Box("part" + (seen ? " got" : "")); if (seen) e.Icon("gem_" + k); var t = e.Box("grow"); t.style.flexShrink = 1; t.style.flexBasis = 0; t.Text("nm h", seen ? d.Name : "Deeper down"); t.Text("bl", Defs.Acts[d.Act].Name); if (seen) t.Text("fx", "$" + Words.Big(S.Price(k)) + " each"); }
+            else for (int k = 0; k < Defs.KindCount; k++) { var d = Defs.Shells[k]; bool seen = S.Act > d.Act || S.Act == d.Act && S.LayerSeen(k); var e = w.Box("part" + (seen ? " got" : "")); if (seen) e.Icon("shell_" + k); var t = e.Box("grow"); t.style.flexShrink = 1; t.style.flexBasis = 0; t.Text("nm h", seen ? d.Name : "Deeper down"); t.Text("bl", Defs.Acts[d.Act].Name); if (seen) t.Text("fx", "$" + Words.Big(S.Price(k)) + " each"); }
         }
 
         // ------------------------------------------------------------------ title, pause, settings, credits
         public void ShowTitle()
         {
-            HideTitle(); title = root.Box("fill", true); root.Insert(root.IndexOf(screenRoot), title); Margins(); var t = title.Box("title"); t.Text("t1 h", "SPOILS OF"); var big = t.Text("t2 h", "GORE"); big.Add(new Drips()); t.Text("tagline", "111,000,000 gems. One of you. Several people's hands."); var m = t.Box("menu");
+            HideTitle(); title = root.Box("fill", true); root.Insert(root.IndexOf(screenRoot), title); Margins(); var t = title.Box("title"); t.Text("t1 h", "SPOILS OF"); var big = t.Text("t2 h", "GORE"); big.Add(new Drips()); t.Text("tagline", "111,000,000 shells. One of you. Several people's hands."); var m = t.Box("menu");
             if (g.HasSave) m.Btn("btn red", "Carry on digging", () => g.Begin(false)); bool sure = false; Button nb = null; nb = m.Btn(g.HasSave ? "btn" : "btn red", g.HasSave ? "Start again" : "Report for duty", () => { if (g.HasSave && !sure) { sure = true; nb.text = "Sure? This wipes your game"; return; } g.Begin(true); });
             m.Btn("btn", "Settings", () => { title.Show(false); Open("settings"); }); m.Btn("btn", "Credits", () => { title.Show(false); Open("credits"); }); if (!Application.isMobilePlatform && Application.platform != RuntimePlatform.WebGLPlayer) m.Btn("btn", "Desert", () => Application.Quit());
             title.Text("foot", "Contains cartoon gore, lots of it. You can swap it for confetti in Settings.\nv" + Game.Version); FocusFirst(title);
@@ -116,10 +117,10 @@ namespace Spoils
         }
         void Credits(VisualElement s)
         {
-            s.AddToClassList("cred"); bool end = title == null; s.Text("big h", end ? "At ease, Private." : "Spoils of Gore"); s.Text("st", end ? "111,000,000 gems, all of them where they belong." : "A game about cleaning up after yourself, and everybody else.");
+            s.AddToClassList("cred"); bool end = title == null; s.Text("big h", end ? "At ease, Private." : "Spoils of Gore"); s.Text("st", end ? "111,000,000 shells, all of them where they belong." : "A game about cleaning up after yourself, and everybody else.");
             if (end) { var st = s.Box("stats"); void Stat(string n, string l) { var b = st.Box("stat"); b.Text("n h", n); b.Text("l", l); } Stat(Words.Clock(S.PlayTime), "tour of duty"); Stat("$" + Words.Big(S.Earned), "sent to the Widows' Fund"); Stat(S.Cut.Count + "/" + S.NodesTotal, "grafts"); Stat(S.Pints.ToString(), "pints of somebody"); Stat(S.Read.Count + "/" + Story.Letters.Length, "letters read"); Stat(S.Found.Count + "/" + Defs.Parts.Length, "pieces of the Colonel"); Stat(S.Medals.Count + "/" + Story.Medals.Length, "medals"); Stat(S.CountOf(ItemKind.Effect) + "/48", "personal effects"); }
             else s.Text("st", "Built in Unity with models made in Angelo and sound made from scratch in Python. Inspired by the joy of games where a very big pile gets smaller.\nType: Saira Stencil One, Barlow Condensed (OFL) and Special Elite (Apache 2.0). The code is open source.");
-            var r = s.Box("row"); r.style.marginTop = 24; if (end) { var a = r.Btn("btn red", "Another tour. Gems pay ×" + (S.Tour + 2), () => g.Tour()); a.style.marginRight = 14; r.Btn("btn", "Stay and enjoy the quiet", () => g.AfterCredits()); } else r.Btn("btn red", "Back", () => CloseScreen(false));
+            var r = s.Box("row"); r.style.marginTop = 24; if (end) { var a = r.Btn("btn red", "Another tour. Shells pay ×" + (S.Tour + 2), () => g.Tour()); a.style.marginRight = 14; r.Btn("btn", "Stay and enjoy the quiet", () => g.AfterCredits()); } else r.Btn("btn red", "Back", () => CloseScreen(false));
         }
     }
 }

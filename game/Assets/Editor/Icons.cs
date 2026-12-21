@@ -15,7 +15,7 @@ namespace Spoils
             n += Shoot("crow", M("crow"), 40, 14); n += Shoot("balloon", M("balloon"), 30, 4); n += Shoot("dredge", M("dredge"), 30, 10); n += Shoot("shaft", M("shaft"), 30, 12); n += Shoot("squadron", M("gnat"), 36, 26);
             for (int i = 0; i < 12; i++) n += Shoot("part_" + i, M("part_" + i), 28, 12);
             foreach (var w in new[] { "colonel", "dray", "juno", "general" }) n += Shoot("face_" + w, M(w), 16, 4, w == "colonel" ? 1 : w == "general" ? 1 : .36f);
-            PileView.Warm(); for (int k = 0; k < Defs.KindCount; k++) n += Gem(k); Hole(); n++;
+            PileView.Warm(); for (int k = 0; k < Defs.KindCount; k++) n += Shell(k); Hole(); n++;
             RenderTexture.active = null; AssetDatabase.Refresh(); Debug.Log("BUILD icons: " + n);
         }
         static void Stage()
@@ -39,9 +39,9 @@ namespace Spoils
             var src = AssetDatabase.LoadAssetAtPath<GameObject>(path); if (!src) { Debug.LogError("no model for icon " + id + " at " + path); return 0; }
             var g = (GameObject)UnityEngine.Object.Instantiate(src); foreach (var r in g.GetComponentsInChildren<Renderer>()) r.sharedMaterial = paint; Frame(g, yaw, pitch, top); Snap(id); UnityEngine.Object.DestroyImmediate(g); return 1;
         }
-        static int Gem(int k)
+        static int Shell(int k)
         {
-            var g = new GameObject("gem"); g.AddComponent<MeshFilter>().sharedMesh = PileView.KindMesh(k); var m = new Material(Shader.Find("Spoils/GemFly")); m.SetFloat("_Kind", k); g.AddComponent<MeshRenderer>().sharedMaterial = m; Frame(g, 24, 38, 1); Snap("gem_" + k, 10); UnityEngine.Object.DestroyImmediate(g); return 1;
+            var g = new GameObject("shell"); g.AddComponent<MeshFilter>().sharedMesh = PileView.KindMesh(k); var m = new Material(Shader.Find("Spoils/ShellFly")); m.SetFloat("_Kind", k); g.AddComponent<MeshRenderer>().sharedMaterial = m; g.transform.rotation = Quaternion.Euler(0, 24, 48); Frame(g, 24, 12, 1); Snap("shell_" + k, 10); UnityEngine.Object.DestroyImmediate(g); return 1;
         }
         static void Frame(GameObject g, float yaw, float pitch, float top)
         {
@@ -55,7 +55,7 @@ namespace Spoils
             Light(); var rq = new UniversalRenderPipeline.SingleCameraRequest { destination = rt }; RenderPipeline.SubmitRenderRequest(cam, rq);
             RenderTexture.active = rt; var big = new Texture2D(rt.width, rt.height, TextureFormat.RGBA32, false); big.ReadPixels(new Rect(0, 0, rt.width, rt.height), 0, 0); var px = big.GetPixels32(); if (rim > 0) Rim(px, rt.width, rim); Save(id, px); UnityEngine.Object.DestroyImmediate(big);
         }
-        /// <summary>Loose gems have no ink hull of their own, so they get one here.</summary>
+        /// <summary>Loose shells have no ink hull of their own, so they get one here.</summary>
         static void Rim(Color32[] p, int w, int r) { var a = new bool[p.Length]; for (int i = 0; i < p.Length; i++) a[i] = p[i].a > 127; for (int y = 0; y < w; y++) for (int x = 0; x < w; x++) { if (a[y * w + x]) continue; bool hit = false; for (int k = 0; k < 24 && !hit; k++) { float q = k * Mathf.PI / 12; int u = x + Mathf.RoundToInt(Mathf.Cos(q) * r), v = y + Mathf.RoundToInt(Mathf.Sin(q) * r); hit = u >= 0 && v >= 0 && u < w && v < w && a[v * w + u]; } if (hit) p[y * w + x] = new Color32(8, 6, 10, 255); } }
         // The mask comes from colour: everything the shaders draw writes alpha 1.
         static void Save(string id, Color32[] p)
